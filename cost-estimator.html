@@ -1,0 +1,1185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Health/Dental Care Cost Estimator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f2f5f4; --surface:#ffffff; --surface2:#eaf0ee; --ink:#0d1a16; --muted:#2f423c;
+    --line:#c3d0cb; --teal:#0a5f55; --teal-soft:#dff2ee; --amber:#7a4d02; --amber-soft:#fdf0d3;
+    --red:#8f1d13; --red-soft:#fdecea; --green:#0f6136; --green-soft:#e2f3e8;
+    --shadow:0 10px 30px rgba(19,32,29,.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1412; --surface:#16201d; --surface2:#1d2a27; --ink:#e8efed; --muted:#9db0ab;
+      --line:#2b3a36; --teal:#3ec9b6; --teal-soft:#143a35; --amber:#e8b34b; --amber-soft:#3a2f14;
+      --red:#ff8a7a; --red-soft:#3d1e1a; --green:#5fd598; --green-soft:#173528;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+  button,select,input{font:inherit;min-height:44px}
+  button{cursor:pointer}
+  a{color:var(--teal)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 64px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+  .lang-bar{display:flex;justify-content:flex-end;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 0 0}
+  .home-link{color:var(--teal);font-weight:700;font-size:14.5px;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:6px 2px}
+  .home-link:hover{text-decoration:underline;text-underline-offset:3px}
+  .lang-switch{display:inline-flex;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+  .lang-switch button{border:none;background:transparent;color:var(--muted);border-radius:999px;padding:8px 18px;font-weight:800;font-size:14px;min-height:40px}
+  .lang-switch button.on{background:var(--teal);color:#fff}
+  @media (prefers-color-scheme: dark){ .lang-switch button.on{color:#06231f} }
+
+  /* ---------- Hero ---------- */
+  .hero{padding:38px 0 8px;max-width:820px}
+  .tag{display:inline-flex;align-items:center;gap:8px;background:var(--teal-soft);color:var(--teal);font-weight:700;font-size:13px;padding:7px 12px;border-radius:999px}
+  .tag i{width:8px;height:8px;border-radius:50%;background:var(--teal);display:inline-block}
+  h1{font-family:"Noto Serif SC",serif;font-size:clamp(30px,5.2vw,44px);line-height:1.22;margin:16px 0 12px;font-weight:900}
+  h1 em{font-style:normal;color:var(--teal)}
+  .lede{color:var(--muted);font-size:16.5px;margin:0 0 18px;max-width:34em}
+  .hero-points{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+  .hero-points li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+  .hero-points .n{flex:0 0 26px;height:26px;border-radius:8px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:700;margin-top:2px}
+  .hero-points b{font-weight:700}
+
+  /* ---------- Sections ---------- */
+  section{margin-top:52px}
+  .sec-head{margin-bottom:18px}
+  .sec-head h2{font-family:"Noto Serif SC",serif;font-size:clamp(23px,3.6vw,30px);margin:0 0 6px;font-weight:900}
+  .sec-head p{color:var(--muted);margin:0;max-width:44em;font-size:15px}
+  .sec-no{color:var(--teal);font-weight:900;font-size:13px;letter-spacing:.08em;margin-bottom:6px}
+
+  /* bill explorer */
+  .explorer{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+  .line-list{display:grid;gap:12px}
+  .line-btn{text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;display:block;width:100%;color:var(--ink);transition:border-color .15s, transform .15s}
+  .line-btn:hover{transform:translateY(-1px)}
+  .line-btn.active{border-color:var(--teal);box-shadow:var(--shadow)}
+  .line-btn .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+  .line-btn .name{font-weight:900;font-size:16px}
+  .line-btn .code{color:var(--muted);font-size:12.5px}
+  .line-btn .nums{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;font-size:13.5px;color:var(--muted)}
+  .line-btn .nums b{color:var(--ink)}
+  .line-btn .flag{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
+  .flag.red{background:var(--red-soft);color:var(--red)}
+  .flag.amber{background:var(--amber-soft);color:var(--amber)}
+  .flag.green{background:var(--green-soft);color:var(--green)}
+  .detail{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;position:sticky;top:16px}
+  .detail h3{margin:0 0 4px;font-size:18px}
+  .detail .sub{color:var(--muted);font-size:13.5px;margin:0 0 14px}
+  .kv{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+  .kv:last-of-type{border-bottom:none}
+  .kv span{color:var(--muted)} .kv b{white-space:nowrap}
+  .detail .why{margin-top:14px;background:var(--surface2);border-radius:12px;padding:13px 15px;font-size:14px}
+  .detail .why b{display:block;margin-bottom:3px}
+  .detail .act{margin-top:12px;font-size:14px;color:var(--teal);font-weight:700}
+
+  /* chart */
+  .chart-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .chart-card h3{margin:0 0 2px;font-size:16px}
+  .chart-card .csub{color:var(--muted);font-size:13px;margin:0 0 14px}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:10px}
+  .legend i{width:12px;height:12px;border-radius:3px;display:inline-block;vertical-align:-1px;margin-right:6px}
+
+  /* estimator */
+  .est{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .panel h3{margin:0 0 14px;font-size:16px}
+  label.fl{display:block;font-size:13.5px;font-weight:700;margin:16px 0 6px}
+  label.fl:first-of-type{margin-top:0}
+  select,input[type=number]{width:100%;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
+  .hint{font-size:12.5px;color:var(--muted);margin-top:5px}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .seg button{background:var(--bg);border:1.5px solid var(--line);color:var(--ink);border-radius:10px;padding:10px;font-weight:700;font-size:14px}
+  .seg button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+  @media (prefers-color-scheme: dark){ .seg button.on{color:#06231f} }
+  .visit-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .vchip{background:var(--bg);border:1.5px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px}
+  .vchip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+  @media (prefers-color-scheme: dark){ .vchip.on{color:#06231f} }
+  .range-row{display:flex;align-items:center;gap:12px}
+  .range-row input[type=range]{flex:1;accent-color:var(--teal);min-height:44px}
+  .range-val{font-weight:900;min-width:52px;text-align:right}
+  .vs{display:grid;gap:14px}
+  .vs-card{border-radius:14px;padding:16px 18px;border:1.5px solid var(--line);background:var(--bg)}
+  .vs-card.win{border-color:var(--teal);background:var(--teal-soft)}
+  .vs-card .k{font-size:13px;font-weight:700;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+  .vs-card .win-tag{color:var(--teal)}
+  .vs-card .price{font-size:30px;font-weight:900;line-height:1.15;margin:2px 0}
+  .vs-card .break{font-size:13px;color:var(--muted)}
+  .vs-bar{height:10px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-top:10px}
+  .vs-bar i{display:block;height:100%;background:var(--teal);border-radius:99px;transition:width .3s}
+  .vs-card.cash .vs-bar i{background:var(--amber)}
+  .verdict{margin-top:14px;font-size:14.5px;background:var(--surface2);border-radius:12px;padding:13px 15px}
+  .verdict b{color:var(--teal)}
+  .est-now{font-size:13.5px;font-weight:700;background:var(--surface2);border-radius:10px;padding:9px 12px;margin-bottom:14px}
+  .est-now span{color:var(--muted);font-weight:400}
+  @keyframes estflash{0%{box-shadow:0 0 0 3px var(--teal)}100%{box-shadow:0 0 0 3px transparent}}
+  .panel.flash{animation:estflash 1.2s ease-out}
+
+  /* insights */
+  .insights{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .insight{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .insight .ic{font-size:22px;margin-bottom:8px}
+  .insight h3{margin:0 0 6px;font-size:16.5px}
+  .insight p{margin:0;color:var(--muted);font-size:14px}
+  .insight p b{color:var(--ink)}
+
+  /* checklist */
+  .ask-list{display:grid;gap:12px;counter-reset:ask}
+  .ask{display:flex;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;align-items:flex-start}
+  .ask .no{counter-increment:ask;flex:0 0 30px;height:30px;border-radius:50%;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center;font-weight:900;font-size:14px}
+  .ask .en{font-weight:700;font-size:15px}
+  .ask .zh{color:var(--muted);font-size:13.5px}
+
+  /* checklist fill-ins */
+  .ask .body{flex:1;min-width:0}
+  .fill{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+  .fill .flabel{font-size:12.5px;font-weight:700;color:var(--teal);margin-bottom:7px}
+  .fill-row{display:flex;gap:10px;flex-wrap:wrap}
+  .fill-field{flex:1 1 150px;min-width:0}
+  .fill-field label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px}
+  .fill-field input{width:100%;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px}
+  .fill-field input:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+  .mini-seg{display:inline-flex;gap:8px;flex-wrap:wrap}
+  .mini-seg button{background:var(--bg);border:1.5px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 14px;font-weight:700;font-size:13.5px;min-height:44px}
+  .mini-seg button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+  @media (prefers-color-scheme: dark){ .mini-seg button.on{color:#06231f} }
+
+  /* fill-in calculator */
+  .fill-calc{margin-top:20px;background:var(--surface);border:1.5px solid var(--teal);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+  .fill-calc h3{margin:0 0 4px;font-size:17px}
+  .fill-calc .csub{color:var(--muted);font-size:13.5px;margin:0 0 14px}
+  .plan-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+  .oop-total{background:var(--teal-soft);border-radius:14px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+  .oop-total .t{font-size:14px;font-weight:700}
+  .oop-total .t span{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+  .oop-total .v{font-size:34px;font-weight:900;line-height:1.1}
+  .oop-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .oop-card{border:1.5px solid var(--line);border-radius:12px;padding:13px 15px;background:var(--bg)}
+  .oop-card.win{border-color:var(--teal)}
+  .oop-card .k{font-size:12.5px;font-weight:700;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+  .oop-card .win-tag{color:var(--teal)}
+  .oop-card .p{font-size:24px;font-weight:900;line-height:1.2;margin:2px 0}
+  .oop-card .b{font-size:12.5px;color:var(--muted)}
+  .oop-verdict{margin-top:14px;font-size:14.5px;background:var(--surface2);border-radius:12px;padding:13px 15px}
+  .oop-verdict b{color:var(--teal)}
+  .oop-summary{margin-top:10px;font-size:13px;color:var(--muted)}
+  @media (max-width:820px){ .plan-row,.oop-grid{grid-template-columns:1fr} }
+
+  /* example bill screenshot */
+  .example-fig{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px 20px 16px;text-align:center}
+  .example-fig img{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+  .example-fig figcaption{color:var(--muted);font-size:13px;margin-top:14px;text-align:center}
+
+  .status-card{background:var(--amber-soft);border-radius:16px;padding:18px 20px;font-size:14.5px}
+  .status-card b{color:var(--amber)}
+  .status-card ul{margin:8px 0 0;padding-left:20px}
+  .status-card li{margin:4px 0}
+
+  /* ---------- Disclaimer (top) ---------- */
+  .disclaimer{margin-top:22px;background:var(--amber-soft);border:2px solid var(--amber);border-radius:14px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start}
+  .disclaimer-mark{flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:var(--amber);color:#fff;display:grid;place-items:center;font-weight:900;font-size:20px;line-height:1;margin-top:2px}
+  @media (prefers-color-scheme: dark){ .disclaimer-mark{color:#1d1604} }
+  .disclaimer strong{display:block;font-size:16.5px;line-height:1.4;margin-bottom:4px;color:var(--ink)}
+  .disclaimer p{margin:0;font-size:14.5px;line-height:1.6;color:var(--ink)}
+
+  /* ---------- Evaluation tab ---------- */
+  .eval-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .eval-tabs{display:flex;gap:0;background:var(--surface2);border-bottom:1px solid var(--line);padding:10px 12px 0}
+  .eval-tab{border:1.5px solid var(--line);border-bottom:none;background:var(--bg);color:var(--muted);border-radius:12px 12px 0 0;padding:10px 20px;font-weight:800;font-size:14.5px;min-height:44px}
+  .eval-tab.on{background:var(--surface);color:var(--ink);border-color:var(--line)}
+  .eval-body{padding:20px}
+  .eval-body .seg{grid-template-columns:repeat(3,1fr)}
+  @media (max-width:560px){ .eval-body .seg{grid-template-columns:1fr} }
+  .eval-body label.fl{margin-top:18px}
+  .eval-body label.fl:first-of-type{margin-top:0}
+  .stars{display:flex;gap:8px;flex-wrap:wrap}
+  .stars button{width:48px;height:48px;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--muted);font-size:22px;line-height:1;padding:0}
+  .stars button.on{background:var(--amber-soft);border-color:var(--amber);color:var(--amber)}
+  .eval-body textarea{width:100%;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;min-height:96px;resize:vertical}
+  .eval-body textarea:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+  .eval-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .eval-actions .primary{background:var(--teal);border:1.5px solid var(--teal);color:#fff;border-radius:10px;padding:10px 18px;font-weight:800}
+  @media (prefers-color-scheme: dark){ .eval-actions .primary{color:#06231f} }
+  .eval-actions .secondary{background:var(--bg);border:1.5px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 18px;font-weight:700}
+  .eval-status{font-size:13.5px;color:var(--muted);margin:12px 0 0;min-height:1.4em}
+
+  footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:13px}
+  footer p{margin:4px 0}
+
+  @media (max-width:820px){
+    .hero,.explorer,.est{grid-template-columns:1fr}
+    .insights{grid-template-columns:1fr}
+    .detail{position:static}
+    .wrap{padding:0 16px 48px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .line-btn,.vs-bar i{transition:none}
+    .panel.flash{animation:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="lang-bar"><a class="home-link" href="https://bridgeconsultingus.com/" data-i18n="home_link">← 返回 TrustBridge Consulting</a><div class="lang-switch" role="group" aria-label="Language / 语言"><button type="button" id="lang-en" class="on">EN</button><button type="button" id="lang-zh">中文</button></div></div>
+
+  <!-- ============ DISCLAIMER ============ -->
+  <div class="disclaimer" role="note">
+    <span class="disclaimer-mark" aria-hidden="true">!</span>
+    <div>
+      <strong data-i18n="disclaimer_title">免责声明 — 仅供估算与参考，不用于具体账单</strong>
+      <p data-i18n="disclaimer_body">本页所有价格与计算仅供估算和一般参考（estimate / guidance purposes only），不是针对任何具体账单的计费意见、报价或决定；实际收费以医疗机构的账单和保险公司的结算（EOB）为准。使用本工具即表示您理解上述限制，并自行承担基于本页信息所做一切决定的全部责任（you assume all liability）。如对具体账单有疑问，请直接联系医疗机构 billing 部门或您的保险公司。</p>
+    </div>
+  </div>
+
+  <!-- ============ HERO ============ -->
+  <div class="hero">
+    <div>
+      <span class="tag"><i></i><span data-i18n="hero_tag">原型 v0.2 · 常见门诊通用估算 + 一张真实账单样本</span></span>
+      <h1 data-i18n="hero_h1">看病之前，<br>先知道<em>要付多少钱</em></h1>
+      <p class="lede" data-i18n="hero_lede">在美国，门诊、化验、X 光的价格往往是账单寄到家才揭晓。这个原型做一件事：把「医院标价、保险协商价、现金价」三本账摊开算清楚——你走保险到底付多少，不走保险又是多少。</p>
+      <ul class="hero-points">
+        <li><span class="n">1</span><span><b>先问 4 句</b> — 下次看病前照着问，把答案填进来就能算出这次自付多少</span></li>
+        <li><span class="n">2</span><span><b>拆账单</b> — 逐项看懂每一行收费、保险付了多少、你付了多少</span></li>
+        <li><span class="n">3</span><span><b>算自付</b> — 输入你的 deductible 和 coinsurance，估算走保险的真实成本</span></li>
+        <li><span class="n">4</span><span><b>比现金价</b> — deductible 没用完时，现金价经常反而更便宜</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============ 1. BEFORE YOU GO ============ -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-no">01 · 就诊前清单</div>
+      <h2>下次看病前，先问这 4 句</h2>
+      <p>都是可以直接对前台和 billing 说的英文原句。问完不用记在脑子里——每句下面都有填空，把对方的回答直接填进去，最下面会自动算出这次大概自付多少。</p>
+    </div>
+    <div class="ask-list">
+      <div class="ask"><span class="no">1</span><div class="body">
+        <div class="en">"What CPT codes will you bill, and what is the total cost before my visit?"</div>
+        <div class="zh">这次会报哪些 CPT 代码？就诊前总费用是多少？</div>
+        <div class="fill">
+          <div class="flabel">✎ 把对方的回答填这里</div>
+          <div class="fill-row">
+            <div class="fill-field"><label for="f-cpt">对方报的 CPT 代码</label><input type="text" id="f-cpt" placeholder="如 99204" autocomplete="off"></div>
+            <div class="fill-field"><label for="f-total">对方报的总价 / 标价（$）</label><input type="number" id="f-total" min="0" step="0.01" inputmode="decimal" placeholder="如 610"></div>
+          </div>
+        </div>
+      </div></div>
+      <div class="ask"><span class="no">2</span><div class="body">
+        <div class="en">"Will this be coded as preventive or diagnostic?"</div>
+        <div class="zh">这次是按预防性还是诊断性编码？——直接决定你要不要自付。</div>
+        <div class="fill">
+          <div class="flabel">✎ 对方说按哪种编码？</div>
+          <div class="mini-seg" role="group" aria-label="对方回答的计费性质">
+            <button type="button" id="f-seg-diag" class="on">诊断性 diagnostic</button>
+            <button type="button" id="f-seg-prev">预防性 preventive</button>
+          </div>
+        </div>
+      </div></div>
+      <div class="ask"><span class="no">3</span><div class="body">
+        <div class="en">"Can I get an itemized bill and the allowed amount for each line?"</div>
+        <div class="zh">请给我逐项账单和每项的协商价——对账、申诉都靠它。</div>
+        <div class="fill">
+          <div class="flabel">✎ 把对方的回答填这里</div>
+          <div class="fill-row">
+            <div class="fill-field"><label for="f-allowed">协商价 allowed amount（$）</label><input type="number" id="f-allowed" min="0" step="0.01" inputmode="decimal" placeholder="如 229.81"></div>
+          </div>
+          <div class="hint">走保险时真正计价的是这个数，不是标价。对方只给了标价也没关系，留空就按第 1 句的总价估算。</div>
+        </div>
+      </div></div>
+      <div class="ask"><span class="no">4</span><div class="body">
+        <div class="en">"What is your self-pay / cash price if I don't use insurance?"</div>
+        <div class="zh">不走保险的现金价是多少？很多机构有单独的自费价目。</div>
+        <div class="fill">
+          <div class="flabel">✎ 把对方的回答填这里</div>
+          <div class="fill-row">
+            <div class="fill-field"><label for="f-cash">对方报的现金价（$）</label><input type="number" id="f-cash" min="0" step="0.01" inputmode="decimal" placeholder="如 140"></div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="fill-calc" aria-live="polite">
+      <h3>填完答案 → 这次大概自付多少</h3>
+      <p class="csub">再补上你自己保险的两个数（和第 03 步同一个口径），上面每改一个答案，这里立刻重算。</p>
+      <div class="plan-row">
+        <div class="fill-field"><label for="f-ded">你今年还剩的 deductible（$）</label><input type="number" id="f-ded" min="0" step="1" inputmode="decimal" value="1500"></div>
+        <div class="fill-field"><label for="f-coins">Deductible 用完后你的 coinsurance（%）</label><input type="number" id="f-coins" min="0" max="100" step="1" inputmode="decimal" value="20"></div>
+      </div>
+      <div class="oop-total">
+        <div class="t">这次大概自付<span id="oop-how">先把对方报的协商价或现金价填进上面的空，这里就会出数</span></div>
+        <div class="v mono" id="oop-total">—</div>
+      </div>
+      <div class="oop-grid">
+        <div class="oop-card" id="oop-card-ins">
+          <div class="k"><span>走保险 · 你付</span><span class="win-tag" id="oop-win-ins"></span></div>
+          <div class="p mono" id="oop-ins">—</div>
+          <div class="b" id="oop-ins-break">等你填协商价（第 3 句）或总价（第 1 句）</div>
+        </div>
+        <div class="oop-card" id="oop-card-cash">
+          <div class="k"><span>现金自费 · 你付</span><span class="win-tag" id="oop-win-cash"></span></div>
+          <div class="p mono" id="oop-cash">—</div>
+          <div class="b" id="oop-cash-break">等你填现金价（第 4 句）</div>
+        </div>
+      </div>
+      <div class="oop-verdict" id="oop-verdict">把答案填进来之后，这里会告诉你走哪条路更划算、能省多少。</div>
+      <p class="oop-summary" id="oop-summary"></p>
+      <p class="hint" style="margin-top:10px">估算口径：走保险 = 协商价先扣 deductible、余下按 coinsurance 分担；预防性编码按 $0 自付算（前提是 ACA 推荐筛查项目，非推荐项目对方一般不会按 preventive 编码）。现金支出通常不计入 deductible。最终金额以保险公司的 EOB 为准。</p>
+    </div>
+
+  </section>
+
+  <!-- ============ 2. BILL EXPLORER ============ -->
+  <section id="bill">
+    <div class="sec-head">
+      <div class="sec-no">02 · 拆账单</div>
+      <h2>这 $1,051.81 是怎么来的</h2>
+      <p>点任意一行，看它的定价逻辑和问题出在哪。美国医疗账单有三个价格：医院标价（chargemaster）、保险协商价（allowed amount）、现金自费价——同一项服务可以差好几倍。</p>
+    </div>
+    <div class="explorer">
+      <div class="line-list" role="tablist" aria-label="账单明细">
+        <button class="line-btn active" data-line="visit" role="tab" aria-selected="true">
+          <div class="top"><span class="name">新病人门诊</span><span class="code mono">CPT 99204</span></div>
+          <div class="nums"><span>标价 <b>$610</b></span><span>保险赔 <b>$0</b></span><span>你付 <b>$610</b></span></div>
+          <span class="flag red">全额进 deductible</span>
+        </button>
+        <button class="line-btn" data-line="labs" role="tab" aria-selected="false">
+          <div class="top"><span class="name">化验组合</span><span class="code mono">A1c / 脂类 / TSH / 肝炎筛查</span></div>
+          <div class="nums"><span>标价 <b>$696</b></span><span>Aetna 折扣 <b>−$466.19</b></span><span>你付 <b>$229.81</b></span></div>
+          <span class="flag amber">可能本应按 preventive 免费</span>
+        </button>
+        <button class="line-btn" data-line="xray" role="tab" aria-selected="false">
+          <div class="top"><span class="name">胸部 X 光</span><span class="code mono" id="xray-code">Chest X-ray</span></div>
+          <div class="nums"><span>标价 <b>$212</b></span><span>保险赔 <b>$0</b></span><span>你付 <b>$212</b></span></div>
+          <span class="flag red">保险 $0 cover，原因未说明</span>
+        </button>
+      </div>
+      <div class="detail" id="detail" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ============ CHART ============ -->
+  <section>
+    <div class="chart-card">
+      <h3>标价 ≠ 你付的钱</h3>
+      <p class="csub">同一张账单，三项服务三种命运：门诊和 X 光一分没打折，化验靠保险协商价砍掉了 67%。</p>
+      <div class="legend"><span><i style="background:#98a8a3"></i>医院标价</span><span><i style="background:var(--teal)"></i>你实际付</span></div>
+      <svg viewBox="0 0 680 238" width="100%" role="img" aria-label="标价与实付对比条形图" style="display:block">
+        <!-- visit -->
+        <text x="0" y="18" font-size="13" fill="var(--muted)">门诊 99204</text>
+        <rect x="0" y="26" width="534" height="20" rx="5" fill="#98a8a3"/>
+        <rect x="0" y="50" width="534" height="20" rx="5" fill="var(--teal)"/>
+        <text x="542" y="41" font-size="12.5" fill="var(--ink)" font-weight="700">$610</text>
+        <text x="542" y="65" font-size="12.5" fill="var(--ink)" font-weight="700">$610</text>
+        <!-- labs -->
+        <text x="0" y="94" font-size="13" fill="var(--muted)">化验组合</text>
+        <rect x="0" y="102" width="610" height="20" rx="5" fill="#98a8a3"/>
+        <rect x="0" y="126" width="201" height="20" rx="5" fill="var(--teal)"/>
+        <text x="618" y="117" font-size="12.5" fill="var(--ink)" font-weight="700">$696</text>
+        <text x="209" y="141" font-size="12.5" fill="var(--ink)" font-weight="700">$229.81</text>
+        <!-- xray -->
+        <text x="0" y="170" font-size="13" fill="var(--muted)">胸部 X 光</text>
+        <rect x="0" y="178" width="186" height="20" rx="5" fill="#98a8a3"/>
+        <rect x="0" y="202" width="186" height="20" rx="5" fill="var(--teal)"/>
+        <text x="194" y="193" font-size="12.5" fill="var(--ink)" font-weight="700">$212</text>
+        <text x="194" y="217" font-size="12.5" fill="var(--ink)" font-weight="700">$212 · 保险赔 $0</text>
+      </svg>
+      <p class="csub" style="margin:6px 0 0">注：X 光实付与标价同为 $212，一分未打折。门诊 $610 与新泽西约 $100 的新病人门诊价相比，约为 <b style="color:var(--red)">6 倍</b>。</p>
+    </div>
+  </section>
+
+  <!-- ============ 3. ESTIMATOR ============ -->
+  <section id="estimator">
+    <div class="sec-head">
+      <div class="sec-no">03 · 价格估算器</div>
+      <h2>走保险，还是付现金？</h2>
+      <p>五种常见门诊——年检、复诊、urgent care、专科、视频问诊——再加上样本账单里的四项真实收费，任选一项，再填你的保险条款。核心逻辑只有一条：<b>deductible 没用完之前，保险基本不掏钱</b>——这时拿协商价和现金价比一比，答案经常出人意料。</p>
+    </div>
+    <div class="est">
+      <div class="panel">
+        <h3>你的情况</h3>
+        <label class="fl">常见门诊 · 快捷选择</label>
+        <div class="visit-chips" role="group" aria-label="常见门诊类型">
+          <button type="button" class="vchip" data-svc="physical">年检</button>
+          <button type="button" class="vchip" data-svc="followup">复诊</button>
+          <button type="button" class="vchip" data-svc="urgent">Urgent Care</button>
+          <button type="button" class="vchip" data-svc="specialist">专科</button>
+          <button type="button" class="vchip" data-svc="telehealth">视频问诊</button>
+        </div>
+        <label class="fl" for="svc">服务项目</label>
+        <select id="svc">
+          <optgroup label="常见门诊（典型价格带 · 示例）">
+            <option value="physical" selected>年度体检 Annual Physical · CPT 99396</option>
+            <option value="followup">复诊 Follow-up · CPT 99213</option>
+            <option value="urgent">Urgent Care · 快捷门诊（非急诊室）</option>
+            <option value="specialist">专科门诊 Specialist · CPT 99204 级别</option>
+            <option value="telehealth">视频问诊 Telehealth · 线上门诊</option>
+          </optgroup>
+          <optgroup label="样本账单项目（Sutter 真实账单）">
+            <option value="visit">新病人门诊 · CPT 99204</option>
+            <option value="labs">化验组合（A1c / 血脂 / TSH / 肝炎筛查）</option>
+            <option value="xray">胸部 X 光 · Chest X-ray</option>
+            <option value="hepc">丙肝抗体筛查 · CPT 86803</option>
+          </optgroup>
+        </select>
+        <div class="hint" id="svc-hint"></div>
+
+        <label class="fl">这次就诊的计费性质</label>
+        <div class="seg" role="group" aria-label="计费性质">
+          <button id="seg-diag" class="on" type="button">诊断性（有症状）</button>
+          <button id="seg-prev" type="button">预防性筛查</button>
+        </div>
+        <div class="hint">ACA 规定：推荐级预防性筛查（如乙肝/丙肝、血脂）走保险应为 $0 自付。但只要挂上症状（如咳嗽），同一次就诊很容易被编成诊断性，全额自付。</div>
+
+        <label class="fl" for="ded">今年还剩多少 deductible 没用完？</label>
+        <div class="range-row">
+          <input type="range" id="ded" min="0" max="3000" step="50" value="1500">
+          <span class="range-val mono" id="ded-val">$1,500</span>
+        </div>
+        <div class="hint">样本账单里，三项全部进了 deductible，等于保险还没开始分担。</div>
+
+        <label class="fl" for="coins">Deductible 用完后，你的 coinsurance 比例</label>
+        <div class="range-row">
+          <input type="range" id="coins" min="0" max="50" step="5" value="20">
+          <span class="range-val mono" id="coins-val">20%</span>
+        </div>
+
+        <label class="fl" for="copay">或：你的门诊是固定 copay（可选）</label>
+        <input type="number" id="copay" min="0" step="1" inputmode="decimal" placeholder="如 30 — 留空则按上面的 deductible 算">
+        <div class="hint">很多计划的复诊 / 专科 / urgent care / 视频问诊收固定 copay、不走 deductible：填了就按 copay 估算。化验和影像通常没有 copay，留空即可。</div>
+      </div>
+
+      <div class="panel" id="est-results">
+        <h3>两种付法的估算</h3>
+        <div class="est-now" id="est-now" aria-live="polite"></div>
+        <div class="vs">
+          <div class="vs-card" id="card-ins">
+            <div class="k"><span>走保险 · 你付</span><span class="win-tag" id="win-ins"></span></div>
+            <div class="price mono" id="price-ins">—</div>
+            <div class="break" id="break-ins"></div>
+            <div class="vs-bar"><i id="bar-ins"></i></div>
+          </div>
+          <div class="vs-card cash" id="card-cash">
+            <div class="k"><span>现金自费 · 你付（原型示例区间）</span><span class="win-tag" id="win-cash"></span></div>
+            <div class="price mono" id="price-cash">—</div>
+            <div class="break" id="break-cash"></div>
+            <div class="vs-bar"><i id="bar-cash"></i></div>
+          </div>
+        </div>
+        <div class="verdict" id="verdict"></div>
+        <p class="hint" style="margin-top:12px">「常见门诊」五类的标价、协商价与现金价均为美国典型价格带示例，不是某家机构的实时报价；「样本账单」四项按 Sutter 真实账单的标价与协商价计算。正式版将接入医院依法公开的 price transparency 数据与协商价文件。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. ACTUARY VIEW ============ -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-no">04 · 精算视角</div>
+      <h2>为什么同一个检查，价格能差 6 倍</h2>
+      <p>定价的人最清楚：医疗价格不是成本算出来的，是谈出来的、编出来的、拖出来的。</p>
+    </div>
+    <div class="insights">
+      <div class="insight">
+        <div class="ic" aria-hidden="true">🏷️</div>
+        <h3>标价是谈判的起点，不是价格</h3>
+        <p>Chargemaster 标价像酒店门市价，没人真按它付——除了<b>没保险的人和 deductible 没用完的人</b>。样本里门诊 $610 全额自付，就是被标价直接命中。</p>
+      </div>
+      <div class="insight">
+        <div class="ic" aria-hidden="true">🔀</div>
+        <h3>编码决定谁买单</h3>
+        <p>同一管血，编成 <b>preventive screening</b> 是 $0，编成 diagnostic 就全额进 deductible。化验里的乙肝/丙肝筛查、血脂、A1c 都有改按 preventive 重交的空间——这也是样本账单正在申诉的点。</p>
+      </div>
+      <div class="insight">
+        <div class="ic" aria-hidden="true">⚖️</div>
+        <h3>保险价未必比现金价低</h3>
+        <p>协商价只在 deductible 用完后才真正帮你省钱。在那之前，独立影像中心 $60–110 的现金 X 光，可能比医院 $212 的「保险价」便宜一半。<b>先比价，再决定报不报保险。</b></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. EXAMPLE BILL ============ -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-no" data-i18n="ex_no">05 · 真实账单示例</div>
+      <h2 data-i18n="ex_h2">示例：这张真实账单长什么样</h2>
+      <p data-i18n="ex_p">这就是第 02 节逐行拆解的那张账单原图——Sutter Health Santa Clara，2026 年 10 月 27 日就诊。门诊 $610、化验 $229.81、胸部 X 光 $212，你实际要付 $1,051.81。</p>
+    </div>
+    <figure class="example-fig">
+      <img src="data:image/png;base64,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" width="601" height="883" alt="Screenshot of a real Sutter Health Santa Clara bill: new patient office visit $610.00, labs $229.81, chest X-ray $212.00, what you actually pay $1,051.81, total list price $1,518.00">
+      <figcaption data-i18n="ex_cap">真实账单 · Sutter Health · Santa Clara — 2026 年 10 月 27 日就诊 · 新病人首诊 + 咳嗽 · 保险：Aetna（Apple 计划）· 标价合计 $1,518.00 · 保险实际赔付 $466.19</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ EVALUATION ============ -->
+  <section id="evaluation">
+    <div class="sec-head">
+      <div class="sec-no" data-i18n="eval_no">评价 · 用户反馈</div>
+      <h2 data-i18n="eval_h2">用完之后，评价一下这个工具</h2>
+      <p data-i18n="eval_p">你的反馈会用来改进估算口径和就诊前清单。填好后可通过邮件发送，或复制下来自行保存——本页不会自动上传任何内容。</p>
+    </div>
+    <div class="eval-card">
+      <div class="eval-tabs" role="tablist" aria-label="评价反馈">
+        <button type="button" class="eval-tab on" role="tab" aria-selected="true" aria-controls="eval-panel" id="eval-tab-btn">评价反馈</button>
+      </div>
+      <div class="eval-body" id="eval-panel" role="tabpanel" aria-labelledby="eval-tab-btn">
+        <label class="fl">总体评分</label>
+        <div class="stars" role="group" aria-label="总体评分">
+          <button type="button" data-star="1" aria-label="1 star">★</button>
+          <button type="button" data-star="2" aria-label="2 stars">★</button>
+          <button type="button" data-star="3" aria-label="3 stars">★</button>
+          <button type="button" data-star="4" aria-label="4 stars">★</button>
+          <button type="button" data-star="5" aria-label="5 stars">★</button>
+        </div>
+        <label class="fl">估算对你有帮助吗？</label>
+        <div class="seg" role="group" aria-label="估算对你有帮助吗？">
+          <button type="button" id="eval-help-yes">有帮助</button>
+          <button type="button" id="eval-help-some">有点帮助</button>
+          <button type="button" id="eval-help-no">没帮助</button>
+        </div>
+        <label class="fl" for="eval-text">哪里不清楚或不准？你的建议（可选）</label>
+        <textarea id="eval-text" placeholder="请写下你的意见或建议…"></textarea>
+        <div class="eval-actions">
+          <button type="button" class="primary" id="eval-email">通过邮件发送评价</button>
+          <button type="button" class="secondary" id="eval-copy">复制评价</button>
+        </div>
+        <p class="eval-status" id="eval-status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><b>Health/Dental Care Cost Estimator · 原型 v0.2</b> — 样本数据来自 2026-10-27 Sutter Santa Clara 真实账单（Aetna 计划）：门诊 $610、化验标价 $696 / 实付 $229.81、胸部 X 光 $212，合计实付 $1,051.81。</p>
+    <p>常见门诊五类（年检 / 复诊 / urgent care / 专科 / 视频问诊）的价格与全部现金价均为美国典型价格带示例，非实时报价；本页为产品原型，不构成医疗或保险建议。正式版计划接入 CMS Hospital Price Transparency 与 Transparency in Coverage 的公开价格文件。</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var fmt = function(n){ return "$" + n.toLocaleString("en-US",{minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits:2}); };
+  var LANG = "en";
+  function L(zh, en){ return LANG === "en" ? en : zh; }
+  var DATA_EN = {
+    home_link: "← TrustBridge Consulting",
+    disclaimer_title: "Disclaimer - For estimate and guidance purposes only; not for specific billing",
+    disclaimer_body: "All prices and calculations on this page are for estimate and guidance purposes only. They are not billing advice, a quote, or a determination for any specific bill; actual charges are set by your provider's bill and your insurer's settlement (EOB). By using this tool, you understand these limits and assume all liability for decisions made based on the information on this page. For questions about a specific bill, contact the provider's billing department or your insurer directly.",
+    eval_no: "Evaluation - User feedback",
+    eval_h2: "After you've used it, rate this tool",
+    eval_p: "Your feedback will be used to improve the estimates and the before-you-go checklist. When you're done, send it by email or copy it to keep - this page does not upload anything automatically.",
+    hero_tag: "Prototype v0.2 - Common visit estimates + one real sample bill",
+    hero_h1: "Before you see a doctor,<br>know <em>what you will pay</em>",
+    hero_lede: "In the U.S., the price of a visit, labs, or an X-ray often isn't revealed until the bill arrives at home. This prototype does one thing: it lays out the three sets of books - the hospital list price, the insurance negotiated price, and the cash price - so you can see exactly what you pay with insurance, and what you pay without it.",
+    ex_no: "05 - Real bill example",
+    ex_h2: "Example: what the real bill looks like",
+    ex_p: "This is the original screenshot of the bill broken down line by line in Section 02 - Sutter Health Santa Clara, visit on Oct 27, 2026. Office visit $610, labs $229.81, chest X-ray $212 - what you actually pay: $1,051.81.",
+    ex_cap: "Real bill - Sutter Health - Santa Clara - Visit Oct 27, 2026 - New patient + cough - Insurance: Aetna (Apple plan) - Total list price $1,518.00 - Insurance actually paid $466.19"
+  };
+  var MAP = {
+    "拆账单": "Break down the bill",
+    "先问 4 句": "Ask the 4 questions first",
+    " — 下次看病前照着问，把答案填进来就能算出这次自付多少": " - before your next visit, ask them one by one and fill in the answers to estimate what this visit will cost you",
+    " — 逐项看懂每一行收费、保险付了多少、你付了多少": " - understand every line: what was charged, what insurance paid, and what you paid",
+    "算自付": "Estimate your out-of-pocket",
+    " — 输入你的 deductible 和 coinsurance，估算走保险的真实成本": " - enter your deductible and coinsurance to estimate the real cost of using insurance",
+    "比现金价": "Compare the cash price",
+    " — deductible 没用完时，现金价经常反而更便宜": " - when your deductible isn't met, the cash price is often cheaper",
+    "就诊日 2026-10-27 · 新病人首诊 + 咳嗽 · 保险：Aetna（Apple 计划）": "Visit Oct 27, 2026 - New patient + cough - Insurance: Aetna (Apple plan)",
+    "真实账单": "Real bill",
+    "新病人门诊": "New patient office visit",
+    "化验（A1c、肝炎筛查、血脂、TSH 等）": "Labs (A1c, hepatitis screening, lipids, TSH, etc.)",
+    "同日抽血 · 含丙肝抗体 86803 单项 $98": "Same-day blood draw - incl. Hep C antibody 86803 at $98",
+    "胸部 X 光": "Chest X-ray",
+    "保险赔付 $0": "Insurance paid $0",
+    "标价 $610": "List $610",
+    "标价 $696": "List $696",
+    "标价 $212": "List $212",
+    "你实际要付（全部计入 deductible）": "What you actually pay (all toward deductible)",
+    "账单标价合计": "Total list price",
+    "保险实际赔付 $466.19": "Insurance actually paid $466.19",
+    "就诊前没人告知门诊要 $610——在新泽西，一次新病人门诊大约 $100。这张账单就是做这个工具的起点。": "No one said beforehand that the visit would cost $610 - in New Jersey, a new-patient visit is about $100. This bill is why this tool exists.",
+    "02 · 拆账单": "02 - Break down the bill",
+    "这 $1,051.81 是怎么来的": "Where did this $1,051.81 come from?",
+    "点任意一行，看它的定价逻辑和问题出在哪。美国医疗账单有三个价格：医院标价（chargemaster）、保险协商价（allowed amount）、现金自费价——同一项服务可以差好几倍。": "Tap any line to see its pricing logic and what went wrong. A U.S. medical bill has three prices: the hospital list price (chargemaster), the insurance negotiated price (allowed amount), and the cash self-pay price - the same service can differ several-fold.",
+    "标价 ": "List ",
+    "保险赔 ": "Insurance pays ",
+    "你付 ": "You pay ",
+    "Aetna 折扣 ": "Aetna discount ",
+    "全额进 deductible": "All toward deductible",
+    "可能本应按 preventive 免费": "May have qualified as free preventive care",
+    "保险 $0 cover，原因未说明": "Insurance covered $0, reason not stated",
+    "化验组合": "Lab panel",
+    "A1c / 脂类 / TSH / 肝炎筛查": "A1c / lipids / TSH / hepatitis screening",
+    "常见门诊类型": "Common visit types",
+    "计费性质": "Billing type",
+    "对方回答的计费性质": "Billing type they described",
+    "标价与实付对比条形图": "Bar chart: list price vs. amount paid",
+    "语言": "Language",
+    "标价 ≠ 你付的钱": "List price != what you pay",
+    "同一张账单，三项服务三种命运：门诊和 X 光一分没打折，化验靠保险协商价砍掉了 67%。": "Same bill, three services, three outcomes: the visit and X-ray got no discount at all, while labs were cut 67% by the negotiated price.",
+    "医院标价": "Hospital list price",
+    "你实际付": "What you actually paid",
+    "门诊 99204": "Office visit 99204",
+    "胸部 X 光": "Chest X-ray",
+    "$212 · 保险赔 $0": "$212 - Insurance paid $0",
+    "注：X 光实付与标价同为 $212，一分未打折。门诊 $610 与新泽西约 $100 的新病人门诊价相比，约为 ": "Note: the X-ray was paid at its full $212 list price, with no discount. The $610 visit is about ",
+    "6 倍": "6x",
+    "。": ".",
+    "03 · 价格估算器": "03 - Price estimator",
+    "走保险，还是付现金？": "Use insurance, or pay cash?",
+    "五种常见门诊——年检、复诊、urgent care、专科、视频问诊——再加上样本账单里的四项真实收费，任选一项，再填你的保险条款。核心逻辑只有一条：": "Five common visits - annual physical, follow-up, urgent care, specialist, telehealth - plus four real charges from the sample bill. Pick one, then enter your plan terms. The core logic is simple: ",
+    "deductible 没用完之前，保险基本不掏钱": "before your deductible is met, insurance pays almost nothing",
+    "——这时拿协商价和现金价比一比，答案经常出人意料。": " - compare the negotiated price with the cash price then, and the answer is often surprising.",
+    "你的情况": "Your situation",
+    "常见门诊 · 快捷选择": "Common visits - Quick pick",
+    "年检": "Annual physical",
+    "复诊": "Follow-up",
+    "专科": "Specialist",
+    "视频问诊": "Telehealth",
+    "服务项目": "Service",
+    "常见门诊（典型价格带 · 示例）": "Common visits (typical price ranges - examples)",
+    "年度体检 Annual Physical · CPT 99396": "Annual Physical - CPT 99396",
+    "复诊 Follow-up · CPT 99213": "Follow-up visit - CPT 99213",
+    "Urgent Care · 快捷门诊（非急诊室）": "Urgent Care (not an ER)",
+    "专科门诊 Specialist · CPT 99204 级别": "Specialist visit - CPT 99204 level",
+    "视频问诊 Telehealth · 线上门诊": "Telehealth visit - online",
+    "样本账单项目（Sutter 真实账单）": "Sample bill items (real Sutter bill)",
+    "新病人门诊 · CPT 99204": "New patient visit - CPT 99204",
+    "化验组合（A1c / 血脂 / TSH / 肝炎筛查）": "Lab panel (A1c / lipids / TSH / hepatitis screening)",
+    "胸部 X 光 · Chest X-ray": "Chest X-ray",
+    "丙肝抗体筛查 · CPT 86803": "Hepatitis C antibody screening - CPT 86803",
+    "这次就诊的计费性质": "How will this visit be billed?",
+    "诊断性（有症状）": "Diagnostic (with symptoms)",
+    "预防性筛查": "Preventive screening",
+    "ACA 规定：推荐级预防性筛查（如乙肝/丙肝、血脂）走保险应为 $0 自付。但只要挂上症状（如咳嗽），同一次就诊很容易被编成诊断性，全额自付。": "Under the ACA, recommended preventive screening (such as hepatitis B/C and lipids) should be $0 out of pocket with insurance. But add a symptom (like a cough) and the same visit is easily coded as diagnostic - and you pay in full.",
+    "今年还剩多少 deductible 没用完？": "How much of your deductible is left this year?",
+    "样本账单里，三项全部进了 deductible，等于保险还没开始分担。": "In the sample bill, all three items went to the deductible - insurance hadn't started sharing the cost yet.",
+    "Deductible 用完后，你的 coinsurance 比例": "After the deductible, your coinsurance share",
+    "或：你的门诊是固定 copay（可选）": "Or: your visit has a flat copay (optional)",
+    "很多计划的复诊 / 专科 / urgent care / 视频问诊收固定 copay、不走 deductible：填了就按 copay 估算。化验和影像通常没有 copay，留空即可。": "Many plans charge a flat copay for follow-ups / specialists / urgent care / telehealth, with no deductible: enter it and the estimate will use the copay. Labs and imaging usually have no copay - leave it blank.",
+    "两种付法的估算": "Estimates for both ways to pay",
+    "走保险 · 你付": "With insurance - You pay",
+    "现金自费 · 你付（原型示例区间）": "Cash self-pay - You pay (example range)",
+    "「常见门诊」五类的标价、协商价与现金价均为美国典型价格带示例，不是某家机构的实时报价；「样本账单」四项按 Sutter 真实账单的标价与协商价计算。正式版将接入医院依法公开的 price transparency 数据与协商价文件。": "For the five common visits, list, negotiated, and cash prices are typical U.S. price-range examples, not a live quote from any provider. The four sample-bill items use the real Sutter list and negotiated prices. A full version will use hospitals' legally published price-transparency and negotiated-rate files.",
+    "04 · 精算视角": "04 - An actuary's view",
+    "为什么同一个检查，价格能差 6 倍": "Why the same test can cost 6x more",
+    "定价的人最清楚：医疗价格不是成本算出来的，是谈出来的、编出来的、拖出来的。": "People who price insurance know: medical prices aren't built from cost - they're negotiated, coded, and delayed into existence.",
+    "标价是谈判的起点，不是价格": "The list price is a starting point, not a price",
+    "Chargemaster 标价像酒店门市价，没人真按它付——除了": "The chargemaster list price is like a hotel rack rate - no one really pays it, except ",
+    "没保险的人和 deductible 没用完的人": "people without insurance and people whose deductible isn't met",
+    "。样本里门诊 $610 全额自付，就是被标价直接命中。": ". In the sample, the $610 visit paid in full is exactly that: hit directly by the list price.",
+    "编码决定谁买单": "Coding decides who pays",
+    "同一管血，编成 ": "The same tube of blood, coded as ",
+    "preventive screening": "preventive screening",
+    " 是 $0，编成 diagnostic 就全额进 deductible。化验里的乙肝/丙肝筛查、血脂、A1c 都有改按 preventive 重交的空间——这也是样本账单正在申诉的点。": " is $0; coded as diagnostic, it goes entirely to your deductible. The hepatitis screening, lipids, and A1c in the labs all have room to be resubmitted as preventive - which is exactly what the sample bill is appealing.",
+    "保险价未必比现金价低": "The insurance price isn't always lower than cash",
+    "协商价只在 deductible 用完后才真正帮你省钱。在那之前，独立影像中心 $60–110 的现金 X 光，可能比医院 $212 的「保险价」便宜一半。": "The negotiated price only truly saves you money after your deductible is met. Before that, a $60-110 cash X-ray at an independent imaging center can be half the hospital's $212 \"insurance price.\" ",
+    "先比价，再决定报不报保险。": "Compare prices first, then decide whether to use insurance.",
+    "01 · 就诊前清单": "01 - Before-you-go checklist",
+    "下次看病前，先问这 4 句": "Before your next visit, ask these 4 questions",
+    "都是可以直接对前台和 billing 说的英文原句。问完不用记在脑子里——每句下面都有填空，把对方的回答直接填进去，最下面会自动算出这次大概自付多少。": "Each one is a ready-to-say English sentence for the front desk or billing. You don't have to remember the answers - fill them in under each question, and the calculator at the bottom will estimate your out-of-pocket automatically.",
+    "这次会报哪些 CPT 代码？就诊前总费用是多少？": "Which CPT codes will you bill? What is the total cost before my visit?",
+    "✎ 把对方的回答填这里": "\u270e Fill in their answer here",
+    "对方报的 CPT 代码": "CPT code they gave you",
+    "对方报的总价 / 标价（$）": "Total / list price they quoted ($)",
+    "这次是按预防性还是诊断性编码？——直接决定你要不要自付。": "Will this be coded preventive or diagnostic? - It directly decides whether you pay.",
+    "✎ 对方说按哪种编码？": "\u270e How did they say it will be coded?",
+    "诊断性 diagnostic": "Diagnostic",
+    "预防性 preventive": "Preventive",
+    "不走保险的现金价是多少？很多机构有单独的自费价目。": "What is the cash price without insurance? Many providers have a separate self-pay rate.",
+    "对方报的现金价（$）": "Cash price they quoted ($)",
+    "请给我逐项账单和每项的协商价——对账、申诉都靠它。": "Please give me an itemized bill and the allowed amount for each line - you need it to verify charges and to appeal.",
+    "协商价 allowed amount（$）": "Allowed amount ($)",
+    "走保险时真正计价的是这个数，不是标价。对方只给了标价也没关系，留空就按第 1 句的总价估算。": "With insurance, this number - not the list price - is what actually gets priced. If they only gave you the list price, leave it blank and the estimate will use the total from Question 1.",
+    "填完答案 → 这次大概自付多少": "Fill in the answers \u2192 your estimated out-of-pocket",
+    "再补上你自己保险的两个数（和第 03 步同一个口径），上面每改一个答案，这里立刻重算。": "Add the two numbers from your own plan (same basis as Step 03). Every answer you change above recalculates here instantly.",
+    "你今年还剩的 deductible（$）": "Your remaining deductible this year ($)",
+    "Deductible 用完后你的 coinsurance（%）": "Your coinsurance after the deductible (%)",
+    "这次大概自付": "Estimated out-of-pocket for this visit",
+    "先把对方报的协商价或现金价填进上面的空，这里就会出数": "Fill in the allowed amount or cash price above and the number will appear here",
+    "现金自费 · 你付": "Cash self-pay - You pay",
+    "等你填协商价（第 3 句）或总价（第 1 句）": "Waiting for the allowed amount (Q3) or total (Q1)",
+    "等你填现金价（第 4 句）": "Waiting for the cash price (Q4)",
+    "把答案填进来之后，这里会告诉你走哪条路更划算、能省多少。": "Once you fill in the answers, this will tell you which route is cheaper and how much you save.",
+    "估算口径：走保险 = 协商价先扣 deductible、余下按 coinsurance 分担；预防性编码按 $0 自付算（前提是 ACA 推荐筛查项目，非推荐项目对方一般不会按 preventive 编码）。现金支出通常不计入 deductible。最终金额以保险公司的 EOB 为准。": "How this is estimated: with insurance, the allowed amount first goes toward your deductible, then the rest is split by coinsurance. Preventive coding is estimated at $0 (assuming an ACA-recommended screening; non-recommended services generally won't be coded preventive). Cash spending usually doesn't count toward your deductible. Final amounts are determined by your insurer's EOB.",
+    "Health/Dental Care Cost Estimator · 原型 v0.2": "Health/Dental Care Cost Estimator - Prototype v0.2",
+    " — 样本数据来自 2026-10-27 Sutter Santa Clara 真实账单（Aetna 计划）：门诊 $610、化验标价 $696 / 实付 $229.81、胸部 X 光 $212，合计实付 $1,051.81。": " - Sample data comes from a real Oct 27, 2026 Sutter Santa Clara bill (Aetna plan): visit $610, labs listed at $696 / paid $229.81, chest X-ray $212, total paid $1,051.81.",
+    "常见门诊五类（年检 / 复诊 / urgent care / 专科 / 视频问诊）的价格与全部现金价均为美国典型价格带示例，非实时报价；本页为产品原型，不构成医疗或保险建议。正式版计划接入 CMS Hospital Price Transparency 与 Transparency in Coverage 的公开价格文件。": "Prices for the five common visits (annual physical / follow-up / urgent care / specialist / telehealth) and all cash prices are typical U.S. price-range examples, not live quotes. This page is a product prototype and is not medical or insurance advice. A full version plans to use the public CMS Hospital Price Transparency and Transparency in Coverage files.",
+    "Sutter 账单摘要": "Sutter bill summary",
+    "账单明细": "Bill line items",
+    "评价反馈": "Evaluation & feedback",
+    "总体评分": "Overall rating",
+    "估算对你有帮助吗？": "Was this estimate helpful?",
+    "有帮助": "Helpful",
+    "有点帮助": "Somewhat helpful",
+    "没帮助": "Not helpful",
+    "哪里不清楚或不准？你的建议（可选）": "What was unclear or inaccurate? Your suggestions (optional)",
+    "通过邮件发送评价": "Send evaluation by email",
+    "复制评价": "Copy evaluation"
+  };
+  var PH_MAP = {
+    "请写下你的意见或建议…": "Write your comments or suggestions...",
+    "如 30 — 留空则按上面的 deductible 算": "e.g. 30 - leave blank to use the deductible above",
+    "如 99204": "e.g. 99204",
+    "如 610": "e.g. 610",
+    "如 140": "e.g. 140",
+    "如 229.81": "e.g. 229.81"
+  };
+
+
+  /* ---------- Bill explorer ---------- */
+  var DETAILS = {
+    visit: {
+      title: "新病人门诊 · CPT 99204",
+      sub: "中高复杂程度的新病人诊查费。就诊前未被告知价格。",
+      kv: [["医院标价","$610.00"],["保险协商价","$610.00（无折扣）"],["保险赔付","$0"],["你付","$610.00 · 全额计入 deductible"],["对照","新泽西新病人门诊约 $100"]],
+      whyTitle: "问题在哪",
+      why: "99204 的价格高度取决于机构：大型医疗系统的 facility 定价可以是独立诊所的好几倍。$610 不是「看一次咳嗽」的市场价，而是这家机构的标价体系。",
+      act: "→ 可争取的有限，但下次首诊前先问价、或选独立诊所，差价就是几百美元。"
+    },
+    labs: {
+      title: "化验组合 · 同日抽血",
+      sub: "A1c、乙肝 / 丙肝筛查、血脂、TSH 等；其中丙肝抗体（CPT 86803）单项标价 $98。",
+      kv: [["医院标价","$696.00"],["Aetna 协商折扣","−$466.19（约 −67%）"],["保险赔付","$0（折扣后仍进 deductible）"],["你付","$229.81"],["若按 preventive","推荐筛查项应为 $0 自付"]],
+      whyTitle: "问题在哪",
+      why: "协商价真实存在、也真实砍了价，但因为 deductible 没用完，砍完的 $229.81 还是你付。更关键的是：乙肝/丙肝筛查、血脂属于 ACA 推荐的预防性项目，若按 screening 编码，本可 $0 自付。",
+      act: "→ 已要求 Billing 将筛查类化验按 preventive 重新提交，这是这张账单最有希望追回的一项。"
+    },
+    xray: {
+      title: "胸部 X 光 · Chest X-ray",
+      sub: "因咳嗽拍摄。账单显示保险赔付 $0。",
+      kv: [["医院标价","$212.00"],["保险赔付","$0"],["你付","$212.00"],["现金价参考","独立影像中心常见 $60–110（示例区间）"]],
+      whyTitle: "问题在哪",
+      why: "$0 cover 有两种可能：一是同样进了 deductible，二是被判为不在承保范围或缺事先授权——账单上看不出来，必须问。无论哪种，医院内拍片的价格都显著高于独立影像中心。",
+      act: "→ 已向 Billing 追问 $0 cover 的具体原因；非紧急影像检查，先比现金价再决定在哪拍。"
+    }
+  };
+  var DETAILS_EN = {
+    visit: {
+      title: "New patient visit - CPT 99204",
+      sub: "Moderate-to-high complexity new-patient office visit fee. The price was not disclosed before the visit.",
+      kv: [["Hospital list price","$610.00"],["Insurance negotiated price","$610.00 (no discount)"],["Insurance paid","$0"],["You pay","$610.00 - all toward deductible"],["Comparison","New-patient visit in New Jersey: about $100"]],
+      whyTitle: "What went wrong",
+      why: "The price of 99204 depends heavily on the provider: a large health system's facility pricing can be several times an independent clinic's. $610 is not the market price for \"seeing a doctor for a cough\" - it is this system's list-price structure.",
+      act: "\u2192 There is limited room to negotiate this one, but asking the price before a first visit - or choosing an independent clinic - can save hundreds of dollars."
+    },
+    labs: {
+      title: "Lab panel - Same-day blood draw",
+      sub: "A1c, hepatitis B/C screening, lipids, TSH, etc.; hepatitis C antibody (CPT 86803) alone was listed at $98.",
+      kv: [["Hospital list price","$696.00"],["Aetna negotiated discount","-$466.19 (about -67%)"],["Insurance paid","$0 (still went to deductible after discount)"],["You pay","$229.81"],["If coded preventive","Recommended screening should be $0 out of pocket"]],
+      whyTitle: "What went wrong",
+      why: "The negotiated price was real and did cut the price, but because the deductible wasn't met, the remaining $229.81 was still yours. More importantly, hepatitis and lipid screening are ACA-recommended preventive services - coded as screening, they could have been $0.",
+      act: "\u2192 Billing has been asked to resubmit the screening labs as preventive - the most promising recovery on this bill."
+    },
+    xray: {
+      title: "Chest X-ray",
+      sub: "Taken because of a cough. The bill shows insurance paid $0.",
+      kv: [["Hospital list price","$212.00"],["Insurance paid","$0"],["You pay","$212.00"],["Cash price reference","Independent imaging centers commonly $60-110 (example range)"]],
+      whyTitle: "What went wrong",
+      why: "A $0 payment has two possible explanations: it went to the deductible, or it was deemed out of scope / missing prior authorization - the bill doesn't say, so you have to ask. Either way, imaging inside a hospital costs far more than at an independent center.",
+      act: "\u2192 Billing has been asked why coverage was $0. For non-urgent imaging, compare the cash price before deciding where to have it done."
+    }
+  };
+  var HINTS_EN = {
+    physical: "Typical price range (example): an annual physical is an ACA preventive visit, usually $0 in-network - preventive mode is selected by default. Note: if a specific symptom is treated during the physical, the doctor may bill a separate diagnostic visit code, which you would pay for separately.",
+    followup: "Typical price range (example): follow-up for an established patient (CPT 99213 level). Many plans charge a flat $20-50 copay with no deductible - enter a copay below and the estimate will use it.",
+    urgent: "Typical price range (example): urgent care is often a flat $100-175 self-pay price for a basic visit (X-rays / labs extra). Don't confuse it with a hospital ER - that is a completely different price level.",
+    specialist: "Typical price range (example): specialist new-patient visit (99204 level). Specialist copays are commonly $40-75; some plans require a PCP referral or prior authorization first, or the claim may be denied.",
+    telehealth: "Typical price range (example): telehealth is usually the cheapest kind of visit - many plans have a $0-10 copay, and self-pay platforms charge about $55-95 flat. Good for follow-ups, minor issues, and prescription refills.",
+    visit: "Real sample-bill data: list $610, negotiated $610 (no discount), all toward deductible. The cash range is anchored to the roughly $100 new-patient visit price in New Jersey.",
+    labs: "Real sample-bill data: list $696, Aetna negotiated price $229.81. Screening items coded as preventive should be $0.",
+    xray: "Real sample-bill data: list $212, insurance paid $0. The cash range is the common self-pay range at independent imaging centers (example).",
+    hepc: "Real sample-bill data: hepatitis C antibody 86803 listed at $98 (lab order Oct 27, 2026). It is an ACA-recommended screening and should be $0 as preventive."
+  };
+  var CUR_LINE = "visit";
+  var detailEl = document.getElementById("detail");
+  function renderDetail(key){
+    CUR_LINE = key;
+    var d = (LANG === "en" ? DETAILS_EN[key] : DETAILS[key]) || DETAILS[key];
+    var html = "<h3>" + d.title + "</h3><p class='sub'>" + d.sub + "</p>";
+    d.kv.forEach(function(pair){ html += "<div class='kv'><span>" + pair[0] + "</span><b class='mono'>" + pair[1] + "</b></div>"; });
+    html += "<div class='why'><b>" + d.whyTitle + "</b>" + d.why + "</div><p class='act'>" + d.act + "</p>";
+    detailEl.innerHTML = html;
+  }
+  var btns = document.querySelectorAll(".line-btn");
+  btns.forEach(function(b){
+    b.addEventListener("click", function(){
+      btns.forEach(function(x){ x.classList.remove("active"); x.setAttribute("aria-selected","false"); });
+      b.classList.add("active"); b.setAttribute("aria-selected","true");
+      renderDetail(b.getAttribute("data-line"));
+    });
+  });
+  renderDetail("visit");
+
+  /* ---------- Estimator ---------- */
+  var SERVICES = {
+    physical: { billed:320, allowed:210, cashLow:120, cashHigh:220, screening:true, defaultPrev:true,
+      hint:"典型价格带（示例）：年检属 ACA 预防性门诊，网络内通常 $0 自付——已默认切到「预防性筛查」。注意：年检时若顺带处理具体症状，医生可能另报一个诊断性门诊码，那部分要另付。" },
+    followup: { billed:190, allowed:120, cashLow:75, cashHigh:130, screening:false,
+      hint:"典型价格带（示例）：已建档病人的复诊（CPT 99213 级别）。很多计划收固定 copay $20–50、不走 deductible——有 copay 就填到下面，估算会改按 copay 算。" },
+    urgent: { billed:260, allowed:155, cashLow:100, cashHigh:175, screening:false,
+      hint:"典型价格带（示例）：Urgent care 多为固定自费价 $100–175 一口价（基础检查，拍片 / 化验另算）。别和医院急诊室（ER）混淆——ER 是另一个价格量级。" },
+    specialist: { billed:480, allowed:290, cashLow:175, cashHigh:300, screening:false,
+      hint:"典型价格带（示例）：专科新病人门诊（99204 级别）。专科 copay 常见 $40–75；部分计划要求先拿到 PCP 转诊（referral）或事先授权，否则可能拒赔。" },
+    telehealth: { billed:140, allowed:85, cashLow:55, cashHigh:95, screening:false,
+      hint:"典型价格带（示例）：视频问诊通常是门诊里最便宜的一种——不少计划 copay $0–10，自费平台一口价约 $55–95。适合复诊、轻症咨询和处方续方。" },
+    visit: { billed:610, allowed:610, cashLow:100, cashHigh:180, screening:false,
+      hint:"样本账单实际数据：标价 $610，协商价 $610（无折扣），全额进 deductible。现金区间锚定新泽西约 $100 的新病人门诊价。" },
+    labs: { billed:696, allowed:229.81, cashLow:120, cashHigh:200, screening:true,
+      hint:"样本账单实际数据：标价 $696，Aetna 协商后 $229.81。其中筛查项若按 preventive 编码应为 $0。" },
+    xray: { billed:212, allowed:212, cashLow:60, cashHigh:110, screening:false,
+      hint:"样本账单实际数据：标价 $212，保险赔付 $0。现金区间为独立影像中心的常见自费价位带（示例）。" },
+    hepc: { billed:98, allowed:98, cashLow:25, cashHigh:45, screening:true,
+      hint:"样本账单实际数据：丙肝抗体 86803 单项标价 $98（2026-10-27 化验单）。它属于 ACA 推荐筛查，按 preventive 应为 $0。" }
+  };
+  var svcEl = document.getElementById("svc"),
+      dedEl = document.getElementById("ded"),
+      coinsEl = document.getElementById("coins"),
+      copayEl = document.getElementById("copay"),
+      dedVal = document.getElementById("ded-val"),
+      coinsVal = document.getElementById("coins-val"),
+      preventive = false,
+      usedCopay = false;
+
+  var segDiag = document.getElementById("seg-diag"), segPrev = document.getElementById("seg-prev");
+  function setMode(prev){
+    preventive = prev;
+    segDiag.classList.toggle("on", !prev);
+    segPrev.classList.toggle("on", prev);
+    calc();
+  }
+  segDiag.addEventListener("click", function(){ setMode(false); });
+  segPrev.addEventListener("click", function(){ setMode(true); });
+
+  function calc(){
+    var s = SERVICES[svcEl.value];
+    if (!s) return;
+    document.getElementById("svc-hint").textContent = LANG==="en" ? (HINTS_EN[svcEl.value]||s.hint) : s.hint;
+    var opt = svcEl.options[svcEl.selectedIndex];
+    document.getElementById("est-now").innerHTML = L("当前估算：","Now estimating: ") + (opt ? opt.textContent : svcEl.value) +
+      L(" <span>· "," <span>- ") + L("标价 ","List ") + fmt(s.billed) + L(" · "," - ") + L("协商价 ","Negotiated ") + fmt(s.allowed) + L(" · "," - ") + L("现金 ","Cash ") + fmt(s.cashLow) + L(" – "," - ") + fmt(s.cashHigh) + "</span>";
+    var ded = parseInt(dedEl.value,10), coins = parseInt(coinsEl.value,10);
+    dedVal.textContent = fmt(ded); coinsVal.textContent = coins + "%";
+    var copayRaw = copayEl.value.trim();
+    var copay = copayRaw === "" ? null : parseFloat(copayRaw);
+    if (copay !== null && (isNaN(copay) || copay < 0)) copay = null;
+    usedCopay = false;
+
+    var insPay, insBreak;
+    if (preventive && s.screening){
+      insPay = 0;
+      insBreak = L("预防性项目（ACA 推荐）：保险全额承担，deductible 和 copay 都不适用。","Preventive service (ACA-recommended): insurance pays in full; deductible and copay do not apply.");
+    } else if (copay !== null){
+      usedCopay = true;
+      insPay = copay;
+      insBreak = L("固定 copay ","Flat copay ") + fmt(copay) + L("：门诊 copay 一般不走 deductible，付完这笔即可，协商价的其余部分由保险承担。",": a visit copay usually does not go through the deductible. Pay this amount and insurance covers the rest of the negotiated price.");
+      if (preventive) insBreak += L("（这项本身不是预防性筛查项目，按 preventive 计费通常不成立。）"," (This service itself is not a preventive screening, so preventive billing usually does not apply.)");
+    } else {
+      var toDed = Math.min(s.allowed, ded), rest = s.allowed - toDed;
+      insPay = toDed + rest * coins / 100;
+      insBreak = L("协商价 ","Negotiated price ") + fmt(s.allowed) + L("：先付 deductible ",": first pay deductible ") + fmt(toDed) + (rest > 0 ? L("，余下 ","; then ") + fmt(rest) + L(" 按 "," at ") + coins + "% coinsurance" + L(" 付 "," = ") + fmt(rest * coins / 100) : L("（还没轮到 coinsurance）"," (coinsurance has not started yet)")) + L("。",".");
+      if (preventive) insBreak = L("这项服务本身不是预防性筛查项目，按 preventive 计费通常不成立——估算按诊断性计算。","This service is not itself a preventive screening, so preventive billing usually does not apply - estimated as diagnostic. ") + insBreak;
+    }
+
+    var cashMid = Math.round((s.cashLow + s.cashHigh) / 2);
+    document.getElementById("price-ins").textContent = fmt(Math.round(insPay * 100) / 100);
+    document.getElementById("break-ins").textContent = insBreak;
+    document.getElementById("price-cash").textContent = fmt(s.cashLow) + L(" – "," - ") + fmt(s.cashHigh);
+    document.getElementById("break-cash").textContent = L("不走保险、直接自费的示例区间，中位约 ","Example self-pay range without insurance, midpoint about ") + fmt(cashMid) + L("。注意：现金支出通常不计入 deductible。",". Note: cash spending usually does not count toward your deductible.");
+
+    var scale = Math.max(insPay, s.cashHigh, 1);
+    document.getElementById("bar-ins").style.width = Math.max(3, insPay / scale * 100) + "%";
+    document.getElementById("bar-cash").style.width = Math.max(3, cashMid / scale * 100) + "%";
+
+    /* 现金价是区间，所以「省多少」也必须是区间，不能拿中点算出一个假精确的数 */
+    var insR = Math.round(insPay * 100) / 100;
+    var saveLow = Math.round((insPay - s.cashHigh) * 100) / 100;  /* 现金价取区间上限时，省得最少 */
+    var saveHigh = Math.round((insPay - s.cashLow) * 100) / 100;  /* 现金价取区间下限时，省得最多 */
+    var cashWin = saveLow > 0;        /* 现金价整个区间都低于走保险 */
+    var insWin = saveHigh <= 0;       /* 走保险不高于现金价整个区间 */
+    document.getElementById("card-ins").classList.toggle("win", insWin);
+    document.getElementById("card-cash").classList.toggle("win", cashWin);
+    document.getElementById("win-ins").textContent = insWin ? L("✓ 更划算","\u2713 Better deal") : "";
+    document.getElementById("win-cash").textContent = cashWin ? L("✓ 更划算","\u2713 Better deal") : "";
+
+    var v = document.getElementById("verdict");
+    if (preventive && s.screening){
+      v.innerHTML = L("<b>结论：先争取 preventive 编码。</b>这项筛查走对编码是 $0——比任何现金价都便宜。关键动作是就诊前确认编码、就诊后查 EOB.","<b>Bottom line: get it coded as preventive first.</b> Coded correctly, this screening is $0 - cheaper than any cash price. Confirm the coding before the visit and check the EOB afterward.");
+    } else if (cashWin){
+      v.innerHTML = L("<b>结论：现金价更便宜，省 ","<b>Bottom line: cash is cheaper, saving ") + fmt(saveLow) + L("–","-") + fmt(saveHigh) + L("。</b>算式：走保险 ",".</b> Math: with insurance ") + fmt(insR) + L(" − "," - ") + L("现金价区间 ","cash range ") + fmt(s.cashLow) + L("–","-") + fmt(s.cashHigh) + L("。现金价只是一个示例区间，所以省多少也是一个区间——要等机构报出确切现金价，才能定到一个数。但现金支出不计入 deductible：如果你今年预计还有大额医疗支出，走保险攒 deductible 可能更值，需要把全年账一起算。",". The cash price is an example range, so the saving is a range too - you need an exact quoted cash price to pin it down. But cash does not count toward your deductible: if you expect large medical costs later this year, using insurance to build toward your deductible may be worth more. Add up the full year before deciding.");
+    } else if (insWin){
+      v.innerHTML = L("<b>结论：走保险更划算，省 ","<b>Bottom line: insurance is cheaper, saving ") + fmt(Math.round((s.cashLow - insPay) * 100) / 100) + L("–","-") + fmt(Math.round((s.cashHigh - insPay) * 100) / 100) + L("。</b>算式：现金价区间 ",".</b> Math: cash range ") + fmt(s.cashLow) + L("–","-") + fmt(s.cashHigh) + L(" − "," - ") + L("走保险 ","with insurance ") + fmt(insR) + L("。省多少取决于确切现金价。",". How much you save depends on the exact cash price.") + (usedCopay ? L("copay 一般不计入 deductible，但会计入年度 out-of-pocket 上限。"," A copay usually does not count toward the deductible, but it does count toward your annual out-of-pocket maximum.") : L("而且这笔支出计入 deductible，帮你更快用完它。"," And this spending counts toward your deductible, helping you meet it sooner."));
+    } else {
+      v.innerHTML = L("<b>结论：两边价格重叠，还分不出胜负。</b>走保险 ","<b>Bottom line: the prices overlap - no clear winner yet.</b> With insurance, ") + fmt(insR) + L(" 正好落在现金价区间 "," falls inside the cash range ") + fmt(s.cashLow) + L("–","-") + fmt(s.cashHigh) + L(" 之内——现金价低于 "," - if the cash price is below ") + fmt(insR) + L(" 就付现金划算，高于它就走保险。先问到确切现金价再决定。",", pay cash; if it is above that, use insurance. Get an exact cash quote before deciding.");
+    }
+  }
+  /* 切换服务时套用它的默认计费性质（年检默认预防性，其余默认诊断性），并同步快捷按钮 */
+  var chips = document.querySelectorAll(".vchip");
+  function syncChips(){
+    chips.forEach(function(c){ c.classList.toggle("on", c.getAttribute("data-svc") === svcEl.value); });
+  }
+  /* 切换后给用户明确反馈：结果区闪一下高亮；结果区不在屏幕内时（手机上它在输入区下方很远）滚过去 */
+  var resultsPanel = document.getElementById("est-results");
+  function signalUpdate(){
+    if (resultsPanel){
+      resultsPanel.classList.remove("flash");
+      void resultsPanel.offsetWidth;
+      resultsPanel.classList.add("flash");
+      var r = resultsPanel.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight){
+        var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        resultsPanel.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      }
+    }
+  }
+  function applyServiceDefaults(fromUser){
+    if (!SERVICES[svcEl.value]) return;
+    setMode(!!SERVICES[svcEl.value].defaultPrev);
+    syncChips();
+    if (fromUser) signalUpdate();
+  }
+  chips.forEach(function(c){
+    c.addEventListener("click", function(){
+      svcEl.value = c.getAttribute("data-svc");
+      applyServiceDefaults(true);
+    });
+  });
+  /* change 和 input 都监听：部分手机 webview 选完下拉只发其中一个，只听 change 会漏 */
+  svcEl.addEventListener("change", function(){ applyServiceDefaults(true); });
+  svcEl.addEventListener("input", function(){ applyServiceDefaults(true); });
+  dedEl.addEventListener("input", calc);
+  coinsEl.addEventListener("input", calc);
+  copayEl.addEventListener("input", calc);
+  applyServiceDefaults(false);
+
+  /* ---------- Step 4: fill in the answers ---------- */
+  function num(id){
+    var v = parseFloat(document.getElementById(id).value);
+    return isNaN(v) || v < 0 ? null : v;
+  }
+  var fPrev = false;
+  var fSegDiag = document.getElementById("f-seg-diag"), fSegPrev = document.getElementById("f-seg-prev");
+  function fSetMode(prev){
+    fPrev = prev;
+    fSegDiag.classList.toggle("on", !prev);
+    fSegPrev.classList.toggle("on", prev);
+    fCalc();
+  }
+  fSegDiag.addEventListener("click", function(){ fSetMode(false); });
+  fSegPrev.addEventListener("click", function(){ fSetMode(true); });
+
+  function fCalc(){
+    var total = num("f-total"), allowedIn = num("f-allowed"),
+        cashIn = num("f-cash"),
+        ded = num("f-ded") || 0, coins = num("f-coins") || 0,
+        cpt = document.getElementById("f-cpt").value.trim();
+
+    /* insurance path: allowed amount if given, else the quoted total */
+    var insPay = null, insBreak = "", basis = null;
+    if (fPrev){
+      insPay = 0;
+      insBreak = L("对方按预防性编码：ACA 推荐筛查应为 $0 自付，deductible 不适用。","Coded as preventive: an ACA-recommended screening should be $0 out of pocket; the deductible does not apply.");
+    } else if (allowedIn !== null || total !== null){
+      basis = allowedIn !== null ? allowedIn : total;
+      var toDed = Math.min(basis, ded), rest = basis - toDed;
+      insPay = Math.round((toDed + rest * coins / 100) * 100) / 100;
+      insBreak = (allowedIn !== null ? L("协商价 ","Allowed amount ") : L("按总价估算 ","Estimated from total ")) + fmt(basis) + L("：先扣 deductible ",": first toward deductible ") + fmt(toDed) +
+        (rest > 0 ? L("，余下 ","; then ") + fmt(rest) + L(" 按 "," at ") + coins + "% = " + fmt(Math.round(rest * coins) / 100) : L("，还没轮到 coinsurance",", coinsurance has not started yet")) + L("。",".");
+    }
+
+    /* cash path */
+    var cashPay = null, cashBreak = "";
+    if (cashIn !== null){
+      cashPay = Math.round(cashIn * 100) / 100;
+      cashBreak = L("现金价 ","Cash price ") + fmt(cashIn) + L("，一次付清。不计入 deductible。",", paid in full. Does not count toward deductible.");
+    }
+
+    var insEl = document.getElementById("oop-ins"), cashEl = document.getElementById("oop-cash");
+    insEl.textContent = insPay === null ? L("—","-") : fmt(insPay);
+    cashEl.textContent = cashPay === null ? L("—","-") : fmt(cashPay);
+    document.getElementById("oop-ins-break").textContent = insPay === null ? L("等你填协商价（第 3 句）或总价（第 1 句）","Waiting for the allowed amount (Q3) or total (Q1)") : insBreak;
+    document.getElementById("oop-cash-break").textContent = cashPay === null ? L("等你填现金价（第 4 句）","Waiting for the cash price (Q4)") : cashBreak;
+
+    var totalEl = document.getElementById("oop-total"), howEl = document.getElementById("oop-how"),
+        verdict = document.getElementById("oop-verdict");
+    var insWin = false, cashWin = false, best = null, how = "";
+    if (insPay !== null && cashPay !== null){
+      if (insPay <= cashPay){ insWin = true; best = insPay; how = L("走保险更便宜","Insurance is cheaper"); }
+      else { cashWin = true; best = cashPay; how = L("现金自费更便宜","Paying cash is cheaper"); }
+    } else if (insPay !== null){ insWin = true; best = insPay; how = L("目前只算得出走保险这一路","Only the insurance route can be calculated so far"); }
+    else if (cashPay !== null){ cashWin = true; best = cashPay; how = L("目前只算得出付现金这一路","Only the cash route can be calculated so far"); }
+
+    totalEl.textContent = best === null ? L("—","-") : fmt(best);
+    howEl.textContent = best === null ? L("先把对方报的协商价或现金价填进上面的空，这里就会出数","Fill in the allowed amount or cash price above and the number will appear here") : how;
+    document.getElementById("oop-card-ins").classList.toggle("win", insWin);
+    document.getElementById("oop-card-cash").classList.toggle("win", cashWin);
+    document.getElementById("oop-win-ins").textContent = insWin && cashPay !== null ? L("✓ 更划算","\u2713 Better deal") : "";
+    document.getElementById("oop-win-cash").textContent = cashWin && insPay !== null ? L("✓ 更划算","\u2713 Better deal") : "";
+
+    if (fPrev){
+      verdict.innerHTML = L("<b>结论：先确认 preventive 编码。</b>只要对方真的按预防性筛查提交、且项目在 ACA 推荐清单里，自付就是 $0——比现金价还便宜。就诊后记得查 EOB，确认没有被改成诊断性。","<b>Bottom line: confirm preventive coding.</b> If it is truly submitted as preventive screening and the service is on the ACA-recommended list, your cost is $0 - cheaper than cash. Check the EOB afterward to make sure it was not recoded as diagnostic.");
+    } else if (insPay !== null && cashPay !== null){
+      if (insWin){
+        verdict.innerHTML = L("<b>结论：走保险更划算</b>，比现金价约省 ","<b>Bottom line: insurance is cheaper</b>, saving about ") + fmt(Math.round((cashPay - insPay) * 100) / 100) + L("，而且这笔钱计入 deductible，帮你更快用完它。"," versus cash, and this spending counts toward your deductible, helping you meet it sooner.");
+      } else {
+        verdict.innerHTML = L("<b>结论：现金价更便宜</b>，比走保险约省 ","<b>Bottom line: cash is cheaper</b>, saving about ") + fmt(Math.round((insPay - cashPay) * 100) / 100) + L("。提醒一句：现金支出不计入 deductible——要是今年后面还有大额医疗支出，走保险攒 deductible 可能更值。"," versus insurance. Note: cash does not count toward your deductible - if you expect large medical costs later this year, using insurance may be worth more.");
+      }
+    } else if (insPay !== null){
+      verdict.innerHTML = L("走保险这一路先算出来了：约 <b>","The insurance route is calculated: about <b>") + fmt(insPay) + L("</b>。再把第 4 句问到的现金价填上，就能两边比一比——deductible 还剩 ","</b>. Add the cash price from Q4 to compare both sides - with ") + fmt(ded) + L(" 时，现金价经常反而更低。"," of deductible left, cash is often cheaper.");
+    } else if (cashPay !== null){
+      verdict.innerHTML = L("现金这一路先算出来了：约 <b>","The cash route is calculated: about <b>") + fmt(cashPay) + L("</b>。再填上第 3 句的协商价（或第 1 句的总价），就能算走保险要付多少，两边比完再决定。","</b>. Add the allowed amount from Q3 (or the total from Q1) to calculate the insurance route and compare.");
+    } else {
+      verdict.textContent = L("把答案填进来之后，这里会告诉你走哪条路更划算、能省多少。","Once you fill in the answers, this will tell you which route is cheaper and how much you save.");
+    }
+
+    var parts = [];
+    if (cpt) parts.push("CPT: " + cpt);
+    if (total !== null) parts.push(L("对方报价 ","Quoted total ") + fmt(total));
+    parts.push(L("编码：","Coding: ") + (fPrev ? "preventive" : "diagnostic"));
+    if (cashIn !== null) parts.push(L("现金价 ","Cash price ") + fmt(cashIn));
+    if (allowedIn !== null) parts.push(L("协商价 ","Allowed amount ") + fmt(allowedIn));
+    if (best !== null) parts.push("\u2192 " + L("估算自付约 ","Estimated out-of-pocket about ") + fmt(best) + " (" + how + ")");
+    document.getElementById("oop-summary").textContent = L("答案小结：","Answer summary: ") + parts.join(L(" · "," - "));
+  }
+  ["f-cpt","f-total","f-cash","f-allowed","f-ded","f-coins"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", fCalc);
+  });
+  fCalc();
+
+  /* ---------- Evaluation tab ---------- */
+  var evalRating = 0, evalHelp = "";
+  var evalStatus = document.getElementById("eval-status");
+  var starBtns = document.querySelectorAll(".stars button[data-star]");
+  starBtns.forEach(function(b){
+    b.addEventListener("click", function(){
+      evalRating = parseInt(b.getAttribute("data-star"), 10) || 0;
+      starBtns.forEach(function(x){ x.classList.toggle("on", parseInt(x.getAttribute("data-star"),10) <= evalRating); });
+      if (evalStatus) evalStatus.textContent = "";
+    });
+  });
+  var helpBtns = { yes: document.getElementById("eval-help-yes"), some: document.getElementById("eval-help-some"), no: document.getElementById("eval-help-no") };
+  Object.keys(helpBtns).forEach(function(k){
+    if (!helpBtns[k]) return;
+    helpBtns[k].addEventListener("click", function(){
+      evalHelp = k;
+      Object.keys(helpBtns).forEach(function(j){ if (helpBtns[j]) helpBtns[j].classList.toggle("on", j === k); });
+      if (evalStatus) evalStatus.textContent = "";
+    });
+  });
+  function evalText(){
+    var helpLabel = evalHelp === "yes" ? L("有帮助","Helpful") : evalHelp === "some" ? L("有点帮助","Somewhat helpful") : evalHelp === "no" ? L("没帮助","Not helpful") : L("未选择","Not selected");
+    var comment = document.getElementById("eval-text").value.trim();
+    return L("Health/Dental Care Cost Estimator 评价反馈","Health/Dental Care Cost Estimator - Evaluation feedback") + "\n" +
+      L("总体评分：","Overall rating: ") + (evalRating ? evalRating + " / 5" : L("未评分","Not rated")) + "\n" +
+      L("估算是否有帮助：","Was the estimate helpful: ") + helpLabel + "\n" +
+      L("意见或建议：","Comments / suggestions: ") + (comment || L("（无）","(none)"));
+  }
+  var evalCopyBtn = document.getElementById("eval-copy");
+  if (evalCopyBtn) evalCopyBtn.addEventListener("click", function(){
+    var text = evalText();
+    function done(){ if (evalStatus) evalStatus.textContent = L("评价已复制，可以粘贴到任何地方发送或保存。","Your evaluation has been copied - paste it anywhere to send or save it."); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
+  });
+  function fallbackCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch(e){}
+    document.body.removeChild(ta);
+  }
+  var evalEmailBtn = document.getElementById("eval-email");
+  if (evalEmailBtn) evalEmailBtn.addEventListener("click", function(){
+    var subject = encodeURIComponent(L("Health/Dental Care Cost Estimator 评价反馈","Health/Dental Care Cost Estimator - Evaluation feedback"));
+    var body = encodeURIComponent(evalText());
+    var mailLink = document.createElement("a");
+    mailLink.href = "mailto:actuarysvc@gmail.com?subject=" + subject + "&body=" + body;
+    document.body.appendChild(mailLink);
+    mailLink.click();
+    document.body.removeChild(mailLink);
+    if (evalStatus) evalStatus.textContent = L("已打开你的邮件应用，确认后即可发送这份评价。","Your email app has been opened - review and send the evaluation there.");
+  });
+
+  /* ---------- Language toggle (English default) ---------- */
+  function applyLang(lang){
+    LANG = lang === "zh" ? "zh" : "en";
+    document.documentElement.lang = LANG === "en" ? "en" : "zh-CN";
+    document.title = LANG === "en" ? "Health/Dental Care Cost Estimator" : "Health/Dental Care Cost Estimator — 医疗价格估算器";
+    var bEn = document.getElementById("lang-en"), bZh = document.getElementById("lang-zh");
+    if (bEn) bEn.classList.toggle("on", LANG === "en");
+    if (bZh) bZh.classList.toggle("on", LANG === "zh");
+    // data-i18n elements
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      if (!el._zhHtml) el._zhHtml = el.innerHTML;
+      var key = el.getAttribute("data-i18n");
+      el.innerHTML = LANG === "en" ? (DATA_EN[key] || el._zhHtml) : el._zhHtml;
+    });
+    // walker for static text nodes
+    var rev = {}, normMap = {};
+    Object.keys(MAP).forEach(function(k){ normMap[k.trim()] = MAP[k]; rev[MAP[k].trim()] = k.trim(); });
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function(node){
+        if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        var par = node.parentElement;
+        if (!par) return NodeFilter.FILTER_REJECT;
+        if (par.closest("script,style,#detail,#est-now,#verdict,#oop-summary,#oop-verdict")) return NodeFilter.FILTER_REJECT;
+        if (par.hasAttribute && par.hasAttribute("data-i18n")) return NodeFilter.FILTER_REJECT;
+        if (par.closest && par.closest("[data-i18n]")) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function(node){
+      var txt = node.nodeValue;
+      var trimmed = txt.trim();
+      var replacement = LANG === "en" ? normMap[trimmed] : rev[trimmed];
+      if (replacement !== undefined){
+        node.nodeValue = txt.replace(trimmed, replacement);
+      }
+    });
+    var xc = document.getElementById("xray-code");
+    if (xc) xc.textContent = LANG === "en" ? "Imaging" : "Chest X-ray";
+    // aria-labels
+    document.querySelectorAll("[aria-label]").forEach(function(el){
+      if (!el._zhAria) el._zhAria = el.getAttribute("aria-label") || "";
+      var zh = el._zhAria.trim();
+      el.setAttribute("aria-label", LANG === "en" ? (normMap[zh] || el._zhAria) : el._zhAria);
+    });
+    // optgroup labels
+    document.querySelectorAll("optgroup").forEach(function(g){
+      if (!g._zhLabel) g._zhLabel = g.getAttribute("label") || "";
+      g.setAttribute("label", LANG === "en" ? (normMap[g._zhLabel.trim()] || g._zhLabel) : g._zhLabel);
+    });
+    // placeholders
+    document.querySelectorAll("input[placeholder], textarea[placeholder]").forEach(function(inp){
+      if (!inp._zhPh) inp._zhPh = inp.getAttribute("placeholder") || "";
+      inp.setAttribute("placeholder", LANG === "en" ? (PH_MAP[inp._zhPh] || inp._zhPh) : inp._zhPh);
+    });
+    // dynamic re-render in the chosen language
+    renderDetail(CUR_LINE);
+    calc();
+    fCalc();
+  }
+  var le = document.getElementById("lang-en"), lz = document.getElementById("lang-zh");
+  if (le) le.addEventListener("click", function(){ applyLang("en"); });
+  if (lz) lz.addEventListener("click", function(){ applyLang("zh"); });
+  applyLang("en");
+})();
+</script>
+</body>
+</html>

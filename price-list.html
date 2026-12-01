@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>China Procedure Price List — Example Prices in Beijing &amp; Shanghai, with US Self-Pay Prices</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Public+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      :root{
+        --bg:#fafaf8; --surface:#ffffff; --surface-2:#f1f4f1; --ink:#17211d; --ink-2:#47554e; --ink-3:#6b7a72;
+        --line:#dde3dd; --brand:#14532d; --brand-ink:#ffffff; --accent:#0f766e; --accent-soft:#e6f2ef;
+        --warn-bg:#fdf6e3; --warn-line:#e8d48a; --warn-ink:#5c4a08;
+        --kr:#7c3f21; --kr-soft:#fbf0e8;
+        --us:#33506e; --us-soft:#e9eef4;
+        --radius:14px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#101413; --surface:#1a1f1c; --surface-2:#222824; --ink:#eef2ee; --ink-2:#b9c4bc; --ink-3:#8fa096;
+          --line:#2e3833; --brand:#1d6a42; --brand-ink:#ffffff; --accent:#5ec4b6; --accent-soft:#1d2f2b;
+          --warn-bg:#2b2510; --warn-line:#6b5a1e; --warn-ink:#f0d98c;
+          --kr:#e8a87c; --kr-soft:#2f231b;
+          --us:#a8c2e0; --us-soft:#1e2836;
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+      body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+      h1,h2,h3{font-family:"Newsreader",Georgia,"Times New Roman",serif;line-height:1.15;margin:0}
+      a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px}
+      .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+      /* Header band */
+      .band{background:var(--brand);color:var(--brand-ink);padding:34px 0 30px}
+      .band .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;opacity:.85;margin:0 0 10px}
+      .band h1{font-size:clamp(30px,5.4vw,46px);font-weight:600;max-width:22ch}
+      .band p.lede{margin:14px 0 0;font-size:clamp(15px,2.4vw,18px);line-height:1.6;max-width:68ch;opacity:.94}
+      .band .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+      .band .meta span{border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:500}
+      /* Notice */
+      .notice{background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-ink);border-radius:var(--radius);padding:14px 16px;margin:22px 0 6px;font-size:14.5px}
+      .notice strong{font-weight:700}
+      /* At a glance */
+      .glance{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 4px}
+      .glance div{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+      .glance b{display:block;font-family:"Newsreader",Georgia,serif;font-size:21px;font-weight:600}
+      .glance span{font-size:13.5px;color:var(--ink-2)}
+      /* Filter bar */
+      .filterbar{position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 10px;border-bottom:1px solid var(--line)}
+      .filterbar .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+      .chip{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;min-height:2.5rem}
+      .chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+      .search{flex:1 1 180px;min-width:160px}
+      .search input{width:100%;font:inherit;font-size:15px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink)}
+      .count{font-size:13.5px;color:var(--ink-3);margin:8px 2px 0}
+      /* Sections */
+      section{padding:30px 0 6px}
+      .sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+      .sec-head h2{font-size:clamp(24px,3.6vw,32px);font-weight:600}
+      .sec-head p{margin:0;color:var(--ink-2);font-size:15px;max-width:70ch}
+      .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:16px}
+      .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 14px;display:flex;flex-direction:column;gap:8px}
+      .card h3{font-size:20px;font-weight:600}
+      .card .unit{font-size:13px;color:var(--ink-3);font-weight:600;letter-spacing:.02em}
+      .price{font-family:"Newsreader",Georgia,serif;font-size:30px;font-weight:700;color:var(--brand);letter-spacing:-.01em}
+      @media (prefers-color-scheme: dark){ .price{color:#7fd6a4} }
+      .price small{font-size:14px;font-weight:500;color:var(--ink-2);font-family:"Public Sans",sans-serif}
+      .dual{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+      .dual .side{border-radius:10px;padding:10px 12px}
+      .dual .cn{background:var(--accent-soft)}
+      .dual .kr{background:var(--kr-soft)}
+      .dual .side .lab{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+      .dual .side .val{font-family:"Newsreader",Georgia,serif;font-size:22px;font-weight:700;margin-top:2px}
+      .dual .side .sub{font-size:12.5px;color:var(--ink-2);margin-top:2px;line-height:1.45}
+      .dual .side.us{background:var(--us-soft)}
+      .tri{grid-template-columns:repeat(3,1fr)}
+      .usline{background:var(--us-soft);border-radius:10px;padding:10px 12px}
+      .usline .lab{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+      .usline .val{font-family:"Newsreader",Georgia,serif;font-size:22px;font-weight:700;margin-top:2px}
+      .usline .sub{font-size:12.5px;color:var(--ink-2);margin-top:2px;line-height:1.45}
+      .fullrange{font-size:13.5px;color:var(--ink-2);background:var(--surface-2);border-radius:8px;padding:8px 11px}
+      .fullrange b{color:var(--ink)}
+      .incl{font-size:14.5px;color:var(--ink-2)}
+      .incl b{color:var(--ink)}
+      .flag{font-size:13.5px;border-left:3px solid var(--warn-line);padding:2px 0 2px 10px;color:var(--ink-2)}
+      .src{margin-top:auto;padding-top:8px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-3);line-height:1.6}
+      .src a{font-size:12.5px}
+      .hidden{display:none !important}
+      .noresults{background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);padding:22px;text-align:center;color:var(--ink-2);margin-top:16px}
+      /* Info blocks */
+      .info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+      .info{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+      .info h3{font-size:18px;margin-bottom:6px}
+      .info p,.info li{font-size:14.5px;color:var(--ink-2)}
+      .info ul{margin:6px 0 0;padding-left:18px}
+      .info li{margin:4px 0}
+      .twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+      details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:4px 18px;margin-top:12px}
+      summary{cursor:pointer;font-weight:600;padding:12px 0;font-size:15.5px}
+      details .body{padding:0 0 14px;font-size:14.5px;color:var(--ink-2)}
+      details .body li{margin:5px 0}
+      .sources{font-size:13.5px;color:var(--ink-2)}
+      .sources li{margin:7px 0;overflow-wrap:anywhere}
+      /* Excel-style price table at top */
+      .excel-section{margin:22px 0 8px}
+      .excel-section h2{font-size:clamp(24px,3.6vw,32px);font-weight:600;margin-bottom:6px}
+      .excel-section .sub{color:var(--ink-2);font-size:14.5px;margin:0 0 12px;max-width:72ch}
+      .excel-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 10px}
+      .excel-dl{appearance:none;border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:8px;padding:9px 16px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;min-height:2.5rem}
+      .excel-toolbar span{font-size:13px;color:var(--ink-3)}
+      .excel-wrap{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+      table.excel{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.4}
+      table.excel th,table.excel td{border:1px solid var(--line);padding:9px 12px;vertical-align:top}
+      table.excel thead th{background:var(--brand);color:#fff;font-weight:700;text-align:left;font-size:13px;letter-spacing:.04em}
+      table.excel thead th.num{text-align:right}
+      table.excel td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+      table.excel td.proc{font-weight:600}
+      table.excel td.proc small{display:block;font-weight:500;color:var(--ink-3);font-size:12.5px;margin-top:1px}
+      table.excel tr.group td{background:var(--surface-2);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);padding:7px 12px}
+      table.excel tbody tr:not(.group):nth-child(even){background:color-mix(in srgb,var(--surface-2) 45%,var(--surface))}
+      .excel-note{font-size:13px;color:var(--ink-3);margin:8px 2px 0}
+      footer{border-top:1px solid var(--line);margin-top:36px;padding:20px 0 34px;font-size:13.5px;color:var(--ink-3)}
+      footer p{margin:4px 0;max-width:75ch}
+      @media (max-width:760px){
+        .grid,.twocol,.info-grid,.glance{grid-template-columns:1fr}
+        .dual{grid-template-columns:1fr 1fr}
+        .price{font-size:27px}
+      }
+      @media (max-width:560px){ .tri{grid-template-columns:1fr} table.excel{font-size:13px} table.excel th,table.excel td{padding:7px 7px} table.excel td.num{white-space:normal} table.excel td.proc small{font-size:11.5px} }
+      @media (max-width:560px){ .tri{grid-template-columns:1fr} }
+      @media (max-width:420px){ .dual{grid-template-columns:1fr} }
+      /* Language toggle */
+      .langbar{display:flex;justify-content:flex-end;gap:6px;margin-bottom:16px}
+      .lang-btn{appearance:none;border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;border-radius:999px;padding:6px 16px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;min-height:2.25rem}
+      .lang-btn[aria-pressed="true"]{background:#fff;color:var(--brand);border-color:#fff}
+      .home-link{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:600;color:#fff;text-decoration:none;min-height:2.25rem;margin-right:4px}
+      .home-link:hover{background:rgba(255,255,255,.14)}
+      html[lang^="zh"] body{font-family:"Public Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",-apple-system,"Segoe UI",sans-serif}
+      html[lang^="zh"] h1,html[lang^="zh"] h2,html[lang^="zh"] h3,html[lang^="zh"] .price,html[lang^="zh"] .dual .side .val,html[lang^="zh"] .usline .val,html[lang^="zh"] .glance b{font-family:"Newsreader","Noto Serif SC",Georgia,serif}
+    </style>
+  </head>
+  <body>
+    <header class="band">
+      <div class="wrap">
+        <div class="langbar" role="group" aria-label="Language / 语言">
+          <a class="home-link" id="homeLink" href="https://bridgeconsultingus.com/">← TrustBridge Consulting</a>
+          <button type="button" class="lang-btn" id="langEn" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" id="langZh" aria-pressed="false">中文</button>
+        </div>
+        <p class="kicker">Health &amp; Beauty Travel · 03</p>
+        <h1>China procedure price list</h1>
+        <p class="lede">Example prices for common dental work, health checkups and cosmetic procedures at private, bilingual clinics in Beijing and Shanghai — the kind of facilities that serve international patients. Cosmetic prices for South Korea are shown alongside, since many travellers compare the two. Every card also shows the typical US self-pay (cash) price for the same procedure, so the saving is visible at a glance.</p>
+        <div class="meta">
+          <span>All prices in USD</span>
+          <span>Beijing &amp; Shanghai private tier</span>
+          <span>US self-pay price on every card</span>
+          <span>Researched 1 Dec 2026</span>
+          <span>Exchange rates used by sources: ≈ ¥7.2 = $1 · ≈ ₩1,330–1,400 = $1</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- EXCEL-STYLE PRICE LIST — AT THE TOP -->
+      <section class="excel-section" aria-labelledby="h-excel">
+        <h2 id="h-excel">Price list — Excel format</h2>
+        <p class="sub">All 14 procedures in one spreadsheet-style table. China prices are the typical range at private, bilingual clinics in Beijing &amp; Shanghai. US prices are self-pay (cash) prices. Korea is shown for cosmetic procedures only. Full details, inclusions and sources are in the cards below.</p>
+        <div class="excel-toolbar">
+          <button type="button" class="excel-dl" id="dlExcel">Download this table (.csv — opens in Excel)</button>
+          <span>All prices in USD · Researched 1 Dec 2026</span>
+        </div>
+        <div class="excel-wrap">
+          <table class="excel" id="excelTable">
+            <thead>
+              <tr>
+                <th scope="col" style="width:44%">Procedure</th>
+                <th scope="col" class="num">China</th>
+                <th scope="col" class="num">S. Korea</th>
+                <th scope="col" class="num">US self-pay</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="group"><td colspan="4">Dental — Beijing &amp; Shanghai</td></tr>
+              <tr><td class="proc">Tooth filling (composite)<small>Per tooth</small></td><td class="num">$50–$200</td><td class="num">—</td><td class="num">$150–$300</td></tr>
+              <tr><td class="proc">Root canal treatment<small>Per tooth · crown extra</small></td><td class="num">$180–$700</td><td class="num">—</td><td class="num">$900–$1,500</td></tr>
+              <tr><td class="proc">Porcelain / ceramic crown<small>Per tooth</small></td><td class="num">$350–$850</td><td class="num">—</td><td class="num">$1,000–$2,000</td></tr>
+              <tr><td class="proc">Single dental implant<small>Per implant · incl. crown</small></td><td class="num">$800–$2,500</td><td class="num">—</td><td class="num">$3,000–$6,000</td></tr>
+              <tr><td class="proc">Porcelain veneers<small>Per tooth</small></td><td class="num">$400–$950</td><td class="num">—</td><td class="num">$900–$2,500</td></tr>
+              <tr><td class="proc">Teeth bleaching (professional whitening)<small>Per in-office session</small></td><td class="num">$150–$400</td><td class="num">—</td><td class="num">$400–$850</td></tr>
+
+              <tr class="group"><td colspan="4">Health checkup — Beijing &amp; Shanghai</td></tr>
+              <tr><td class="proc">Basic body checkup<small>One morning</small></td><td class="num">$150–$400</td><td class="num">—</td><td class="num">$800–$1,500</td></tr>
+              <tr><td class="proc">Comprehensive checkup<small>With CT, blood work &amp; ultrasound · 1–2 mornings</small></td><td class="num">$400–$1,900</td><td class="num">—</td><td class="num">$2,500–$5,000</td></tr>
+
+              <tr class="group"><td colspan="4">Cosmetic surgery &amp; aesthetic medicine — China vs Korea vs US</td></tr>
+              <tr><td class="proc">Double eyelid surgery<small>Both eyes</small></td><td class="num">$1,200–$3,000</td><td class="num">$1,450–$3,600</td><td class="num">$4,000–$8,000</td></tr>
+              <tr><td class="proc">Rhinoplasty (nose job)<small>Primary surgery</small></td><td class="num">$3,000–$8,000</td><td class="num">$4,500–$8,000</td><td class="num">$8,000–$15,000</td></tr>
+              <tr><td class="proc">Botox<small>Per treatment area</small></td><td class="num">$150–$400</td><td class="num">$60–$150</td><td class="num">$200–$360</td></tr>
+              <tr><td class="proc">Dermal fillers<small>Per syringe / 1 ml</small></td><td class="num">$300–$800</td><td class="num">$190–$450</td><td class="num">$600–$1,200</td></tr>
+              <tr><td class="proc">Facelift<small>Full / SMAS</small></td><td class="num">$5,000–$15,000</td><td class="num">$8,000–$10,000</td><td class="num">$15,000–$25,000</td></tr>
+              <tr><td class="proc">Liposuction<small>Per area</small></td><td class="num">$1,500–$7,000</td><td class="num">$1,500–$4,000</td><td class="num">$3,500–$8,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="excel-note">“—” = not listed for that country in this price list. These are example ranges, not quotes — see the notice and the detailed cards below for what is included, full ranges across sources, and sources.</p>
+      </section>
+
+      <div class="notice" role="note">
+        <strong>These are example ranges, not quotes.</strong> They are compiled from published medical-travel guides and clinic summaries — no major hospital in Beijing or Shanghai (United Family, Jiahui, Peking Union, Shanghai Ninth People's) publishes an itemised price list in English, so every figure below should be confirmed with the hospital in a written, itemised quote before you travel. Sources disagree, sometimes widely, because they mix clinic tiers; where they do, both the typical private range and the full range across sources are shown.
+        <br /><br />
+        <strong>About the US figures:</strong> US prices are self-pay / cash prices for an uninsured patient — not insurer-negotiated rates. For cosmetic surgery they are all-in totals (surgeon + anaesthesia + facility); where a source such as the ASPS publishes the surgeon's fee only, the card says so. The US sells no standard bundled checkup package, so the checkup figures are built from component cash prices or priced as US executive-physical programmes. Coastal metros (New York, Los Angeles, San Francisco) typically run 20–50% above these national ranges.
+      </div>
+
+      <div class="glance" aria-label="Prices at a glance">
+        <div><b>$150–$400</b><span>Teeth bleaching (whitening) in China — US self-pay $400–$850</span></div>
+        <div><b>$400–$1,900</b><span>Comprehensive checkup in China — US executive physical $2,500–$5,000</span></div>
+        <div><b>$800–$2,500</b><span>Single dental implant incl. crown in China — US self-pay $3,000–$6,000</span></div>
+      </div>
+
+      <div class="filterbar">
+        <div class="row" role="group" aria-label="Filter procedures">
+          <button class="chip" data-filter="all" aria-pressed="true">All</button>
+          <button class="chip" data-filter="dental" aria-pressed="false">Dental</button>
+          <button class="chip" data-filter="checkup" aria-pressed="false">Health checkup</button>
+          <button class="chip" data-filter="cosmetic" aria-pressed="false">Cosmetic · China, Korea &amp; US</button>
+          <label class="search"><span class="unit" style="position:absolute;left:-9999px">Search procedures</span><input type="search" id="q" placeholder="Search — try “implant” or “botox”" aria-label="Search procedures" /></label>
+        </div>
+        <p class="count" id="count" aria-live="polite"></p>
+      </div>
+
+      <!-- DENTAL -->
+      <section data-section="dental" aria-labelledby="h-dental">
+        <div class="sec-head">
+          <h2 id="h-dental">Dental — Beijing &amp; Shanghai</h2>
+          <p>Headline range is the typical private / bilingual-clinic price. Public hospitals cost less but usually mean limited English, in-person registration and paying upfront. Each card also shows the US self-pay price for the same work.</p>
+        </div>
+        <div class="grid">
+          <article class="card" data-cat="dental" data-name="tooth filling composite per tooth">
+            <div><span class="unit">PER TOOTH</span><h3>Tooth filling (composite)</h3></div>
+            <div class="price">$50–$200</div>
+            <div class="usline"><div class="lab">US · self-pay</div><div class="val">$150–$300</div><div class="sub">One surface at a private practice; 3+ surfaces $200–$450. Full range across US sources $90–$450; average ≈ $226. Exam and X-rays usually billed separately.</div></div>
+            <p class="incl"><b>Usually included:</b> composite resin filling in 1 visit. Typical Tier-1 bilingual-clinic price is $50–$130; international-private clinics $80–$200. Brand (e.g. 3M Filtek) raises the price.</p>
+            <p class="fullrange"><b>Full range across sources:</b> $30–$200 — public hospitals $30–$80; complex 3+ surface fillings $80–$150.</p>
+            <p class="src">Sources: <a href="https://thechinadoor.com/experiences/dental-tourism-china/" target="_blank" rel="noopener">The China Door</a> ($50–$130) · <a href="https://chinamedservices.com/dental-filling-cost-china-2026-guide/" target="_blank" rel="noopener">China Medical Services filling guide</a> · PlacidWay<br />US self-pay: <a href="https://www.taskloco.com/articles/how-much-does-a-tooth-filling-cost-without-insurance.html" target="_blank" rel="noopener">TaskLoco (ADA / FAIR Health)</a> · <a href="https://www.thepricer.org/cavity-filling-cost/" target="_blank" rel="noopener">ThePricer</a> · <a href="https://coveredusa.org/en/cost/dental-filling" target="_blank" rel="noopener">CoveredUSA</a></p>
+          </article>
+
+          <article class="card" data-cat="dental" data-name="root canal treatment per tooth molar anterior">
+            <div><span class="unit">PER TOOTH · CROWN EXTRA</span><h3>Root canal treatment</h3></div>
+            <div class="price">$180–$700</div>
+            <div class="usline"><div class="lab">US · self-pay</div><div class="val">$900–$1,500</div><div class="sub">By tooth: front $900–$1,200 · premolar $1,000–$1,300 · molar $1,200–$1,500 (Delta Dental out-of-network charges: $1,200 / $1,300 / $1,500). The crown is extra in the US too — add $1,100–$2,000. Full range across US sources $590–$2,171.</div></div>
+            <p class="incl"><b>Usually included:</b> local anaesthesia, canal cleaning and shaping, temporary filling — 1–2 visits over 2–4 days. Front teeth sit at the low end, molars at the high end.</p>
+            <p class="incl"><b>Usually extra:</b> diagnostic X-ray / CBCT ($40–$250), permanent core filling ($50–$100), and the crown itself ($200–$900 extra).</p>
+            <p class="fullrange"><b>Full range across sources:</b> $110–$1,200.</p>
+            <p class="flag">Sources disagree here: one China Medical Services guide puts a private molar root canal at $700–$1,200 — the top of the private-international tier — while The China Door's Tier-1 table is $180–$550. Ask which tier a quote belongs to.</p>
+            <p class="src">Sources: <a href="https://thechinadoor.com/experiences/dental-tourism-china/" target="_blank" rel="noopener">The China Door</a> ($180–$550) · <a href="https://medonchina.com/dental-cost-in-china/" target="_blank" rel="noopener">MedOnChina</a> (anterior $110–$210, molar $250–$490) · <a href="https://chinamedservices.com/root-canal-cost-china-2026/" target="_blank" rel="noopener">China Medical Services root canal guides</a><br />US self-pay: <a href="https://www.thepricer.org/root-canal-cost/" target="_blank" rel="noopener">ThePricer</a> · <a href="https://careanytime.com/dental-cost/root-canal/" target="_blank" rel="noopener">CareAnytime (ADA survey)</a> · <a href="https://thetoothbill.com/root-canal-cost/" target="_blank" rel="noopener">The Tooth Bill (Delta Dental / CareCredit)</a></p>
+          </article>
+
+          <article class="card" data-cat="dental" data-name="porcelain ceramic crown zirconia per tooth">
+            <div><span class="unit">PER TOOTH</span><h3>Porcelain / ceramic crown</h3></div>
+            <div class="price">$350–$850</div>
+            <div class="usline"><div class="lab">US · self-pay</div><div class="val">$1,000–$2,000</div><div class="sub">All-ceramic / porcelain, per tooth. CareCredit 2024 study average $1,399; full range across US sources $800–$3,254. Exam, X-rays and core build-up ($300–$450) usually extra.</div></div>
+            <p class="incl"><b>Usually included:</b> lab fabrication, fitting and bite adjustment — 2 visits over 3–5 days. The headline range is all-ceramic / zirconia; material and brand are the main price drivers.</p>
+            <p class="fullrange"><b>Full range across sources:</b> $140–$1,200 — porcelain-fused-to-metal $140–$350; zirconia $210–$555 (MedOnChina); Shanghai private porcelain $500–$1,000.</p>
+            <p class="src">Sources: <a href="https://thechinadoor.com/experiences/dental-tourism-china/" target="_blank" rel="noopener">The China Door</a> ($350–$850) · <a href="https://medonchina.com/dental-cost-in-china/" target="_blank" rel="noopener">MedOnChina</a> · China Medical Services<br />US self-pay: <a href="https://www.thepricer.org/how-much-does-a-dental-crown-cost/" target="_blank" rel="noopener">ThePricer</a> · <a href="https://www.canamericaplus.com/blog/dental-crown-cost-without-insurance-2026-real-prices" target="_blank" rel="noopener">CanAmerica Plus (CareCredit 2024 study)</a> · <a href="https://www.freedinsure.com/health-insurance-news/dental-crown-cost/" target="_blank" rel="noopener">FreedInsure</a></p>
+          </article>
+
+          <article class="card" data-cat="dental" data-name="dental implant single including crown straumann nobel">
+            <div><span class="unit">PER IMPLANT · INCL. CROWN</span><h3>Single dental implant</h3></div>
+            <div class="price">$800–$2,500</div>
+            <div class="usline"><div class="lab">US · self-pay</div><div class="val">$3,000–$6,000</div><div class="sub">Complete: post + abutment + crown. A 2025 survey of 278 practices found a median of $4,000; full range across US sources $2,800–$7,500. Beware US quotes near $2,000 — they usually price the post alone (CareCredit average $2,143). Extraction, bone grafting and 3D imaging are extra.</div></div>
+            <p class="incl"><b>Usually quoted as:</b> fixture + abutment + crown. Korean implant brands $800–$1,200; premium brands (Straumann, Nobel) $1,500–$2,500. A standard two-stage implant means <b>two trips, 3–6 months apart</b>.</p>
+            <p class="incl"><b>Verify before you pay — often extra:</b> CBCT scan ($50–$300), bone graft ($300–$1,500 per site), sinus lift, temporary crown.</p>
+            <p class="fullrange"><b>Full range across sources:</b> $600–$3,500 — public hospitals $600–$1,200; public international departments $1,200–$2,800; private-international full packages $1,800–$3,500.</p>
+            <p class="src">Sources: <a href="https://thechinadoor.com/experiences/dental-tourism-china/" target="_blank" rel="noopener">The China Door</a> ($800–$2,200 full package) · <a href="https://chinamedservices.com/dental-implant-cost-china-2026/" target="_blank" rel="noopener">China Medical Services implant guides</a> · <a href="https://medonchina.com/dental-cost-in-china/" target="_blank" rel="noopener">MedOnChina</a> ($800–$3,000) · <a href="https://www.mediccn.com/en/procedures/dental-implants" target="_blank" rel="noopener">MedicCN</a><br />US self-pay: <a href="https://www.carecredit.com/well-u/health-wellness/single-tooth-implant/" target="_blank" rel="noopener">CareCredit</a> · <a href="https://omegadentists.com/resources/cost-of-single-tooth-implant/" target="_blank" rel="noopener">Omega Dentists (Dental Economics survey)</a> · <a href="https://thetoothbill.com/dental-implants-cost/" target="_blank" rel="noopener">The Tooth Bill</a> · <a href="https://dentistinmelissa.com/post/how-much-do-dental-implants-cost-what-affects-the-price" target="_blank" rel="noopener">Forbes Health / ADA HPI ($3,100–$5,800)</a></p>
+          </article>
+
+          <article class="card" data-cat="dental" data-name="porcelain veneers per tooth">
+            <div><span class="unit">PER TOOTH</span><h3>Porcelain veneers</h3></div>
+            <div class="price">$400–$950 <small>· The China Door, Tier-1 private</small></div>
+            <div class="usline"><div class="lab">US · self-pay</div><div class="val">$900–$2,500</div><div class="sub">Per tooth, porcelain. CareCredit 2026 average $1,455; full range across US sources $554–$2,997 — the low end is dental-school and discount fee schedules. Almost always fully self-pay in the US; insurance does not cover cosmetic veneers.</div></div>
+            <p class="incl"><b>Usually included:</b> preparation, lab fabrication, fitting and bite adjustment — 2 visits over 4–6 days. MedOnChina, covering a broader mix of private clinics, lists $280–$695.</p>
+            <p class="fullrange"><b>Full range across sources:</b> $200–$950 — the $200–$500 guides appear to reflect local private clinics rather than international ones.</p>
+            <p class="src">Sources: <a href="https://thechinadoor.com/experiences/dental-tourism-china/" target="_blank" rel="noopener">The China Door</a> ($400–$950) · <a href="https://medonchina.com/dental-cost-in-china/" target="_blank" rel="noopener">MedOnChina</a> · <a href="https://www.chinamedicaltrips.com/blog/dental-tourism-china-guide" target="_blank" rel="noopener">ChinaMedicalTrips</a><br />US self-pay: <a href="https://www.carecredit.com/well-u/health-wellness/dental-veneers-cost-dental-veneers-financing/&/" target="_blank" rel="noopener">CareCredit 2026 study</a> · <a href="https://bettercare.com/costs/veneers-cost" target="_blank" rel="noopener">BetterCare</a></p>
+          </article>
+
+          <article class="card" data-cat="dental" data-name="teeth bleaching whitening professional laser zoom session">
+            <div><span class="unit">PER IN-OFFICE SESSION</span><h3>Teeth bleaching (professional whitening)</h3></div>
+            <div class="price">$150–$400</div>
+            <div class="usline"><div class="lab">US · self-pay</div><div class="val">$400–$850</div><div class="sub">Per in-office session. Philips Zoom averages $583; laser whitening runs $611–$1,368; full range across US sources $300–$1,000+. Some US dentists charge per arch — check whether a quote covers both arches.</div></div>
+            <p class="incl"><b>Usually included:</b> pre-treatment exam and shade assessment, peroxide gel with LED/laser light, one 60–90 minute session. Results last roughly 6–24 months depending on method. Laser whitening runs $250–$600; premium Zoom in Shanghai $350–$600.</p>
+            <p class="fullrange"><b>Full range across sources:</b> $80–$600 — public hospitals $80–$200; take-home custom trays $100–$400.</p>
+            <p class="src">Sources: <a href="https://chinamedservices.com/teeth-whitening-cost-china-foreigners-pay-2026/" target="_blank" rel="noopener">China Medical Services whitening guides</a> · <a href="https://sinocarelink.org/blogs/blog/teeth-whitening-china-kits-office-2026" target="_blank" rel="noopener">SinoCareLink</a> (Shanghai Zoom $350–$600, Beijing $300–$550)<br />US self-pay: <a href="https://www.thepricer.org/teeth-whitening-cost/" target="_blank" rel="noopener">ThePricer</a> · <a href="https://dentistryofbethesda.com/how-much-is-teeth-whitening-treatment-cost-and-timeline/" target="_blank" rel="noopener">Dentistry of Bethesda (ASQ360° figures)</a> · <a href="https://www.gentledental.com/resources/articles/teeth-whitening-cost" target="_blank" rel="noopener">Gentle Dental</a></p>
+          </article>
+        </div>
+      </section>
+
+      <!-- CHECKUP -->
+      <section data-section="checkup" aria-labelledby="h-checkup">
+        <div class="sec-head">
+          <h2 id="h-checkup">Health checkup — Beijing &amp; Shanghai</h2>
+          <p>“Comprehensive” has no standard definition — a $189 facilitator package and a $5,000 private-international package can carry the same label with very different imaging. Compare the item list, not the label. The US sells no equivalent bundle at all, so the US figures on each card are built from component cash prices or priced as executive-physical programmes.</p>
+        </div>
+        <div class="grid">
+          <article class="card" data-cat="checkup" data-name="basic body checkup express package">
+            <div><span class="unit">ONE MORNING</span><h3>Basic body checkup</h3></div>
+            <div class="price">$150–$400</div>
+            <div class="usline"><div class="lab">US · self-pay</div><div class="val">$800–$1,500</div><div class="sub">Bought à la carte — the US has no standard checkup bundle, so this is the same items (visit, labs, ECG, chest X-ray, abdominal ultrasound) priced separately at cash / direct-pay rates. Full range across US sources $600–$2,200; the setting drives the price — hospital imaging costs far more than independent centres.</div></div>
+            <p class="incl"><b>Usually included:</b> general physical, full blood count, glucose, lipids, liver &amp; kidney function, urinalysis, ECG, chest X-ray and abdominal ultrasound. Named express packages in Beijing/Shanghai run $259 (men) / $299 (women) for 16–17 items.</p>
+            <p class="incl"><b>Not at this tier:</b> tumour markers, CT or MRI.</p>
+            <p class="fullrange"><b>Full range across sources:</b> $140–$850 — Jiahui essential packages ≈ ¥4,000–6,000 (~$550–$850) via secondary summaries.</p>
+            <p class="src">Sources: <a href="https://chinamedservices.com/tests-full-body-checkup-china-costs-hospitals/" target="_blank" rel="noopener">China Medical Services checkup guide</a> ($150–$400, verified live) · <a href="https://www.china-checkup.com/guides/full-body-checkup-cost" target="_blank" rel="noopener">China Checkup</a> (express $259/$299, checked 24 Nov 2026)<br />US self-pay: <a href="https://www.thepricer.org/annual-physical-exam-cost/" target="_blank" rel="noopener">ThePricer</a> · <a href="https://healthshare101.com/how-much-does-an-annual-physical-cost-without-insurance/" target="_blank" rel="noopener">HealthShare101</a> · <a href="https://execdia.com/packages/fjuh__standard_health_checkup_b/" target="_blank" rel="noopener">ExecDia (à-la-carte build-up)</a></p>
+          </article>
+
+          <article class="card" data-cat="checkup" data-name="comprehensive body checkup ct scan blood work ultrasound mri executive">
+            <div><span class="unit">1–2 MORNINGS · REPORT IN 3–14 DAYS</span><h3>Comprehensive checkup — with CT, blood work &amp; ultrasound</h3></div>
+            <div class="price">$400–$1,900</div>
+            <div class="usline"><div class="lab">US · self-pay</div><div class="val">$2,500–$5,000</div><div class="sub">As a packaged US executive physical — Emory Executive Health (self-pay, does not file insurance) charges a $2,710 base, $3,336–$5,046 by age and sex. The same tests bought à la carte run $1,500–$3,000; full range across US sources $1,500–$10,000+ at flagship academic programmes. Tumour markers are not routine in US screening — here they are priced as an add-on panel ($199–$300 direct-pay).</div></div>
+            <p class="incl"><b>Usually included:</b> full blood panel (liver/kidney, glucose, lipids), urine &amp; stool tests, ECG, echocardiogram, carotid &amp; thyroid ultrasound, abdominal ultrasound, low-dose chest CT, tumour markers (AFP, CEA, CA19-9, PSA etc.), physician consultation and an English report.</p>
+            <p class="incl"><b>Premium tier ($1,200–$3,000):</b> adds options such as head/brain MRI and endoscopy. One published package with head MRI + low-dose chest CT + extensive ultrasound + tumour panel is priced $1,499 (men) / $1,899 (women). Head MRI, coronary CT and gastroscopy/colonoscopy are <b>not in every “comprehensive” package</b> — check the item list.</p>
+            <p class="fullrange"><b>Full range across sources:</b> $189–$5,000 — facilitator tiers $189–$699 (chest CT only); standard executive $500–$1,200; private-international $1,500–$5,000; VIP / PET-CT up to ≈ $5,600.</p>
+            <p class="src">Sources: <a href="https://www.china-checkup.com/guides/full-body-checkup-cost" target="_blank" rel="noopener">China Checkup</a> (verified live) · <a href="https://www.tophealchina.com/treatments/executive-health-checkup/" target="_blank" rel="noopener">HaiyingMed / TopHealChina</a> (essential from $400 incl. chest CT, verified Mar 2026) · <a href="https://chinamedservices.com/tests-full-body-checkup-china-costs-hospitals/" target="_blank" rel="noopener">China Medical Services</a> · <a href="https://chinamedicaljourney.com/health-checkup" target="_blank" rel="noopener">China Medical Journey</a> · <a href="https://chinacaretravel.com/en/health" target="_blank" rel="noopener">ChinaCareTravel</a> (Jiahui VIP tiers)<br />US self-pay: <a href="https://dev.emoryhealthcare.org/centers-programs/executive-health-center/faq" target="_blank" rel="noopener">Emory Executive Health price list</a> · <a href="https://www.mdsave.com/procedures/low-dose-ct-lung-screening/d785f5cf/california/oxnard-ca/93099" target="_blank" rel="noopener">MDsave (low-dose CT)</a> · <a href="https://hauteliving.com/hautemd/treatments/executive-health-physical" target="_blank" rel="noopener">Haute MD (Mayo / Cleveland programmes)</a> · <a href="https://store.directlabs.com/testdetails/tumor-marker-blood-panel-women/5641" target="_blank" rel="noopener">DirectLabs (tumour-marker panel)</a></p>
+          </article>
+        </div>
+      </section>
+
+      <!-- COSMETIC -->
+      <section data-section="cosmetic" aria-labelledby="h-cosmetic">
+        <div class="sec-head">
+          <h2 id="h-cosmetic">Cosmetic surgery &amp; aesthetic medicine — China vs Korea vs US</h2>
+          <p>For surgery, China and Korea ranges overlap heavily in 2026 sources — Korea is not automatically cheaper. Korea's clear saving is on injectables made with Korean products. All cosmetic figures are city/market ranges from guides and facilitators; no price could be verified from a single named hospital's own list. US figures are self-pay all-in totals (surgeon + anaesthesia + facility) unless a card marks a figure as the surgeon's fee only.</p>
+        </div>
+        <div class="grid">
+          <article class="card" data-cat="cosmetic" data-name="double eyelid surgery blepharoplasty suture incisional">
+            <div><span class="unit">5–10 DAYS IN COUNTRY</span><h3>Double eyelid surgery</h3></div>
+            <div class="dual tri">
+              <div class="side cn"><div class="lab">China</div><div class="val">$1,200–$3,000</div><div class="sub">Suture / non-incisional $600–$1,500; incisional $1,200–$3,000</div></div>
+              <div class="side kr"><div class="lab">Korea</div><div class="val">$1,450–$3,600</div><div class="sub">Non-incisional $900–$2,400; full incisional $1,800–$4,200 (Gangnam)</div></div>
+              <div class="side us"><div class="lab">US · self-pay</div><div class="val">$4,000–$8,000</div><div class="sub">All-in, both eyes. Suture $3,500–$5,500; incisional $5,000–$8,000; NYC / SF specialists $8,500–$10,000+. There is no separate ASPS price for Asian blepharoplasty — its upper-blepharoplasty surgeon fee alone averages $3,359</div></div>
+            </div>
+            <p class="incl"><b>Usually included:</b> surgery, anaesthesia and facility fee. Technique (suture vs incisional), ptosis correction and canthoplasty add-ons (+$300–$1,000 in Korea) change the price.</p>
+            <p class="src">Sources: <a href="https://medcareinchina.com/cosmetic-and-reconstructive-surgery-in-china-common-procedures-hospitals-real-costs-and-risks/" target="_blank" rel="noopener">MedCareInChina</a> (22 May 2026) · <a href="https://chinamedservices.com/plastic-surgery-cost-china-prices/" target="_blank" rel="noopener">China Medical Services</a> ($1,500–$4,000) · <a href="https://seoulcosmeticsurgery.com/plastic-surgery-cost-in-korea/" target="_blank" rel="noopener">Seoul Cosmetic Surgery</a> · <a href="https://gangnambeauty.guide/en/pricing-in-gangnam/" target="_blank" rel="noopener">Gangnam Beauty Guide</a><br />US self-pay: <a href="https://www.adonis.surgery/double-eyelid-surgery-asian-blepharoplasty-torrance" target="_blank" rel="noopener">Adonis Plastic Surgery (Torrance / LA)</a> · <a href="https://www.drjohnleesurgery.com/asian-eyelid-surgery/" target="_blank" rel="noopener">Dr John Lee</a> · <a href="https://drkopelman.com/blepharoplasty/ny/asian-eyelid-surgery-nyc/" target="_blank" rel="noopener">Kopelman (NYC)</a></p>
+          </article>
+
+          <article class="card" data-cat="cosmetic" data-name="rhinoplasty nose job cartilage silicone rib">
+            <div><span class="unit">PRIMARY SURGERY · 10–14 DAYS IN COUNTRY</span><h3>Rhinoplasty (nose job)</h3></div>
+            <div class="dual tri">
+              <div class="side cn"><div class="lab">China</div><div class="val">$3,000–$8,000</div><div class="sub">Implant $2,000–$4,500; rib cartilage $4,500–$9,000</div></div>
+              <div class="side kr"><div class="lab">Korea</div><div class="val">$4,500–$8,000</div><div class="sub">Closed silicone typically $5,200–$7,500 in Gangnam; revision $8,000–$14,500+</div></div>
+              <div class="side us"><div class="lab">US · self-pay</div><div class="val">$8,000–$15,000</div><div class="sub">All-in total. The ASPS 2024 surgeon fee alone is $7,500–$12,500 — anaesthesia and facility are on top. RealSelf patient-reported all-in average $12,239; full range $5,000–$25,000</div></div>
+            </div>
+            <p class="incl"><b>Main price drivers:</b> primary vs revision surgery, and graft material — silicone, ear cartilage or rib cartilage.</p>
+            <p class="src">Sources: <a href="https://medcareinchina.com/cosmetic-and-reconstructive-surgery-in-china-common-procedures-hospitals-real-costs-and-risks/" target="_blank" rel="noopener">MedCareInChina</a> · <a href="https://chinamedservices.com/plastic-surgery-cost-china-prices/" target="_blank" rel="noopener">China Medical Services</a> ($4,000–$10,000) · <a href="https://seoulcosmeticsurgery.com/plastic-surgery-cost-in-korea/" target="_blank" rel="noopener">Seoul Cosmetic Surgery</a> · <a href="https://gangnambeauty.guide/en/pricing-in-gangnam/" target="_blank" rel="noopener">Gangnam Beauty Guide</a> · <a href="https://us-uk.bookimed.com/article/plastic-surgery-in-korea/" target="_blank" rel="noopener">Bookimed</a> ($2,300–$7,200)<br />US self-pay: <a href="https://drjohnburns.com/blogs/news/rhinoplasty-cost-dallas" target="_blank" rel="noopener">ASPS 2024 fees via Dr John Burns</a> · <a href="https://www.drprendiville.com/blog/how-much-does-rhinoplasty-cost-a-clear-price-breakdown" target="_blank" rel="noopener">Dr Prendiville (all-in $8,500–$14,000)</a> · <a href="https://www.plasticsurgery.org/cosmetic-procedures/rhinoplasty/cost" target="_blank" rel="noopener">ASPS cost components</a></p>
+          </article>
+
+          <article class="card" data-cat="cosmetic" data-name="botox per treatment area forehead frown crows feet">
+            <div><span class="unit">PER TREATMENT AREA · LASTS 3–6 MONTHS</span><h3>Botox</h3></div>
+            <div class="dual tri">
+              <div class="side cn"><div class="lab">China</div><div class="val">$150–$400</div><div class="sub">At licensed institutions</div></div>
+              <div class="side kr"><div class="lab">Korea</div><div class="val">$60–$150</div><div class="sub">Allergan / Xeomin. Korean-made toxin $8–$90, with promotional prices at the low end</div></div>
+              <div class="side us"><div class="lab">US · self-pay</div><div class="val">$200–$360</div><div class="sub">Per treatment area — $10–$15 per unit, 20–24 units per standard area. Full range $60–$600 by dose and market; a full upper-face session (3 areas) runs $640–$960</div></div>
+            </div>
+            <p class="incl"><b>Compare like with like:</b> price depends on the product brand and the number of units, per area (forehead, frown lines, crow's feet).</p>
+            <p class="src">Sources: <a href="https://www.tophealchina.com/resources/wiki-non-surgical-aesthetics/" target="_blank" rel="noopener">HaiyingMed / TopHealChina</a> (prices Aug 2026) · <a href="https://www.myeongdong.health/korea-vs-us-uk-australia-aesthetic-prices-2026" target="_blank" rel="noopener">Myeongdong Health</a> (Oct 2026) · <a href="https://gangnambeauty.guide/en/pricing-in-gangnam/" target="_blank" rel="noopener">Gangnam Beauty Guide</a> ($60–$220, typical $90–$140)<br />US self-pay: <a href="https://hazletmedicalservices.com/how-much-does-botox-cost/" target="_blank" rel="noopener">RealSelf figures via Hazlet Medical</a> · <a href="https://facialesthetics.org/how-much-does-botox-cost/" target="_blank" rel="noopener">Facial Esthetics</a> · <a href="https://www.verobeachmedicalspa.com/blog/how-much-is-botox/" target="_blank" rel="noopener">Vero Beach Med Spa (FDA doses at $10–$15/unit)</a></p>
+          </article>
+
+          <article class="card" data-cat="cosmetic" data-name="dermal fillers hyaluronic syringe juvederm restylane lips cheeks">
+            <div><span class="unit">PER SYRINGE / 1 ML · LASTS 6–18 MONTHS</span><h3>Dermal fillers</h3></div>
+            <div class="dual tri">
+              <div class="side cn"><div class="lab">China</div><div class="val">$300–$800</div><div class="sub">Premium hyaluronic-acid brands; $300–$500 in one China guide</div></div>
+              <div class="side kr"><div class="lab">Korea</div><div class="val">$190–$450</div><div class="sub">Imported (Juvederm / Restylane) per 1 ml. Korean-made HA $75–$225</div></div>
+              <div class="side us"><div class="lab">US · self-pay</div><div class="val">$600–$1,200</div><div class="sub">Per 1 ml syringe. ASPS average for hyaluronic acid is $715 per syringe; Juvederm / Restylane $600–$950. Full range $500–$1,500. Cheeks and jawline often need 2–3 syringes</div></div>
+            </div>
+            <p class="incl"><b>Main price drivers:</b> treatment area (lips, cheeks, chin, under-eye), brand and volume used.</p>
+            <p class="src">Sources: <a href="https://www.tophealchina.com/resources/wiki-non-surgical-aesthetics/" target="_blank" rel="noopener">HaiyingMed / TopHealChina</a> · <a href="https://www.myeongdong.health/korea-vs-us-uk-australia-aesthetic-prices-2026" target="_blank" rel="noopener">Myeongdong Health</a> · <a href="https://gangnambeauty.guide/en/pricing-in-gangnam/" target="_blank" rel="noopener">Gangnam Beauty Guide</a> ($160–$700, typical $260–$450)<br />US self-pay: <a href="https://skinworksmed.com/blog/how-much-are-dermal-fillers/" target="_blank" rel="noopener">Skin Works (ASPS $715 HA average)</a> · <a href="https://promdhealth.com/dermal-fillers-cost-complete-guide/" target="_blank" rel="noopener">ProMD Health</a> · <a href="https://athenaplasticsurgery.com/how-much-does-lip-filler-cost-2/" target="_blank" rel="noopener">Athena Plastic Surgery</a></p>
+          </article>
+
+          <article class="card" data-cat="cosmetic" data-name="facelift smas mini deep plane">
+            <div><span class="unit">14–21 DAYS IN COUNTRY</span><h3>Facelift</h3></div>
+            <div class="dual tri">
+              <div class="side cn"><div class="lab">China</div><div class="val">$5,000–$15,000</div><div class="sub">Full / SMAS. Lower guides $4,000–$9,000; public / large-facility full facelift $8,000–$18,000</div></div>
+              <div class="side kr"><div class="lab">Korea</div><div class="val">$8,000–$10,000</div><div class="sub">Full. SMAS $4,500–$7,500; mini $3,000–$5,000; deep-plane $12,000–$20,000</div></div>
+              <div class="side us"><div class="lab">US · self-pay</div><div class="val">$15,000–$25,000</div><div class="sub">All-in, standard SMAS face-and-neck lift. ASPS 2024 surgeon fee alone $12,000–$19,000; RealSelf all-in average ≈ $20,100. Mini $7,500–$12,000; deep-plane $20,000–$50,000+</div></div>
+            </div>
+            <p class="incl"><b>Usually included:</b> surgeon fee, anaesthesia, facility, 1–5 hospital nights and follow-ups. A quote that just says “facelift” — without mini / SMAS / full / deep-plane — is not comparable with another.</p>
+            <p class="src">Sources: <a href="https://chinamedservices.com/plastic-surgery-cost-china-prices/" target="_blank" rel="noopener">China Medical Services</a> ($6,000–$15,000) · <a href="https://medcareinchina.com/cosmetic-and-reconstructive-surgery-in-china-common-procedures-hospitals-real-costs-and-risks/" target="_blank" rel="noopener">MedCareInChina</a> (full $8,000–$18,000) · <a href="https://seoulcosmeticsurgery.com/plastic-surgery-cost-in-korea/" target="_blank" rel="noopener">Seoul Cosmetic Surgery</a> · <a href="https://us-uk.bookimed.com/article/plastic-surgery-in-korea/" target="_blank" rel="noopener">Bookimed</a> ($8,900–$10,000)<br />US self-pay: <a href="https://www.cosmeticcostguide.com/cost/facelift/" target="_blank" rel="noopener">Cosmetic Cost Guide (ASPS 2024)</a> · <a href="https://thekaplancenter.com/procedures/face/facelift/" target="_blank" rel="noopener">The Kaplan Center</a> · <a href="https://www.thepricer.org/face-lift-cost/" target="_blank" rel="noopener">ThePricer</a></p>
+          </article>
+
+          <article class="card" data-cat="cosmetic" data-name="liposuction per area abdomen thighs arms vaser">
+            <div><span class="unit">PER AREA · 10–14 DAYS IN COUNTRY</span><h3>Liposuction</h3></div>
+            <div class="dual tri">
+              <div class="side cn"><div class="lab">China</div><div class="val">$1,500–$7,000</div><div class="sub">Typical single area $2,000–$4,500; $2,500–$7,000 at reputable public / private-international hospitals</div></div>
+              <div class="side kr"><div class="lab">Korea</div><div class="val">$1,500–$4,000</div><div class="sub">Single area; typical Gangnam $2,000–$2,800. VASER / multi-area packages $4,500–$8,800</div></div>
+              <div class="side us"><div class="lab">US · self-pay</div><div class="val">$3,500–$8,000</div><div class="sub">All-in, per area. ASPS 2024 surgeon fee alone $4,300–$7,500; RealSelf all-in average $9,250 includes multi-area cases. Full range $2,500–$22,000. “Per area” is not standardised — confirm the zone count</div></div>
+            </div>
+            <p class="incl"><b>Main price drivers:</b> number of areas (abdomen, thighs, arms), fat volume, technique (VASER / tumescent), and whether compression garments are included.</p>
+            <p class="src">Sources: <a href="https://chinamedservices.com/plastic-surgery-cost-china-prices/" target="_blank" rel="noopener">China Medical Services</a> ($2,500–$7,000 single area) · <a href="https://medcareinchina.com/cosmetic-and-reconstructive-surgery-in-china-common-procedures-hospitals-real-costs-and-risks/" target="_blank" rel="noopener">MedCareInChina</a> ($2,500–$6,000 moderate area) · <a href="https://seoulcosmeticsurgery.com/plastic-surgery-cost-in-korea/" target="_blank" rel="noopener">Seoul Cosmetic Surgery</a> · <a href="https://gangnambeauty.guide/en/pricing-in-gangnam/" target="_blank" rel="noopener">Gangnam Beauty Guide</a><br />US self-pay: <a href="https://bodysculptingmasters.com/liposuction-cost/" target="_blank" rel="noopener">Body Sculpting Masters (ASPS / RealSelf / CareCredit)</a> · <a href="https://skinnybbl.com/blog/liposuction-cost" target="_blank" rel="noopener">SkinnyBBL</a></p>
+          </article>
+        </div>
+        <p class="noresults hidden" id="noresults">No procedure matches that search. Try “implant”, “checkup”, “botox” or “facelift”.</p>
+      </section>
+
+      <!-- WHY PRICES VARY -->
+      <section aria-labelledby="h-vary">
+        <div class="sec-head"><h2 id="h-vary">Why the same procedure has three prices</h2></div>
+        <p style="color:var(--ink-2);max-width:72ch;margin:0">Facility tier is the single biggest price driver in China — bigger than the city. Shanghai is usually the most expensive city, Beijing close behind; Tier-2 cities run about 15–30% lower.</p>
+        <div class="info-grid">
+          <div class="info">
+            <h3>Public hospital — standard</h3>
+            <p>Lowest prices: filling $30–$80, front-tooth root canal $60–$150, whitening $80–$200, checkups $150–$400 at standard rates.</p>
+            <p>The trade-off: limited or no English, same-day queues and in-person registration, pay upfront and claim from insurance later.</p>
+          </div>
+          <div class="info">
+            <h3>Public hospital — international / VIP department</h3>
+            <p>Roughly 1.5–2× the standard price, with English service and advance booking: root canal $200–$450 (front tooth), implants $1,200–$2,800, checkups $500–$1,200+.</p>
+          </div>
+          <div class="info">
+            <h3>Private international clinic / hospital</h3>
+            <p>The highest tier in China — United Family, Jiahui, Parkway, Raffles and other JCI-accredited facilities — still well below US prices, at roughly 2–4× public prices for surgery and checkups: filling $80–$200, implant full packages $1,800–$3,500, comparable checkups $800–$1,500 (premium tiers $1,500–$5,000).</p>
+            <p>Local private chains sit between the public and international-private tiers.</p>
+          </div>
+        </div>
+
+        <div class="twocol">
+          <div class="info">
+            <h3>Budget beyond the procedure</h3>
+            <ul>
+              <li>Flights and 4-star-and-above hotels for the days in country each card lists — implants need a second trip 3–6 months later.</li>
+              <li>In Korea, quotes are usually the surgical fee only: add anaesthesia, facility fees, pre-op tests ($100–$300), 10–14 nights of hotel and aftercare. One published all-in Seoul trip example totals $6,230–$14,050. Foreign-card payments in Gangnam can carry a 3–4% surcharge.</li>
+              <li>Korea's 10% VAT refund for foreign patients on cosmetic procedures ended 31 Dec 2025, so 2026 Korean quotes include the 10% VAT.</li>
+            </ul>
+          </div>
+          <div class="info">
+            <h3>Before you book</h3>
+            <ul>
+              <li>Ask for a written, itemised estimate: surgeon, anaesthesia, facility, implants/materials, hospital nights, follow-ups — and what is <em>not</em> included.</li>
+              <li>No reputable hospital confirms a surgery date before an in-person examination.</li>
+              <li>For root canals and crowns, confirm which tier the quote is from — published guides mix public-international and private-international prices under the same procedure name.</li>
+              <li>For checkups, compare the actual item list (which scans, which tumour markers, MRI or endoscopy included?) rather than the package name.</li>
+            </ul>
+          </div>
+        </div>
+
+        <details>
+          <summary>What could not be verified — open questions</summary>
+          <div class="body">
+            <ul>
+              <li><b>No official English hospital price list was found.</b> United Family Healthcare, Jiahui Health, Peking Union Medical College Hospital, Shanghai Ninth People's Hospital and Peking University School of Stomatology do not appear to publish itemised USD prices in English; figures attributed to them come from facilitator or secondary summaries only.</li>
+              <li><b>MedOnChina's dental table</b> could not be opened directly (its site returned a firewall page on 1 Dec 2026); its figures come from search-result listings.</li>
+              <li><b>Root canal and crown prices are internally inconsistent</b> across China Medical Services' own guides, because tiers are mixed without always being labelled.</li>
+              <li><b>No cosmetic price was verified for a single named hospital</b> in Beijing or Shanghai — all cosmetic figures are city/market ranges from guides and facilitators.</li>
+              <li><b>USD figures move with exchange rates.</b> Sources convert at ≈ ¥7.2 = $1 and ≈ ₩1,330–1,400 = $1.</li>
+              <li>Two outlying figures were deliberately left out of the headline ranges: one comparison table appears to have its China/Korea surgery columns reversed, and its China injectable prices (Botox $280–$700, fillers $1,400–$3,500 per syringe) sit far above every other source.</li>
+              <li><b>No single national US fee schedule exists either.</b> US figures are survey, insurer-benchmark and patient-reported estimates (ADA / CareCredit / ASPS / RealSelf), which is why headline and full ranges are both shown. FAIR Health and Healthcare Bluebook publish no citable national table — their figures are zip-code lookups, cited here second-hand via guides.</li>
+              <li><b>US checkup figures are estimates built from component cash prices</b>, not a published US bundle — the US does not sell an equivalent packaged product, so a China bundle and a US à-la-carte or executive-physical price are not the same product.</li>
+              <li><b>ASPS published no fee table in its 2025 statistics</b>, so the US cosmetic surgeon fees cited are 2024 figures — and ASPS figures are always the surgeon's fee only, never the full bill.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details>
+          <summary>All sources (researched 1 Dec 2026)</summary>
+          <div class="body">
+            <ul class="sources">
+              <li>The China Door — Dental Tourism in China (checked 26 Nov 2026, ¥7.2/$1): <a href="https://thechinadoor.com/experiences/dental-tourism-china/" target="_blank" rel="noopener">thechinadoor.com/experiences/dental-tourism-china</a></li>
+              <li>MedOnChina — Dental Cost in China for Foreigners (search listings only; direct page blocked): <a href="https://medonchina.com/dental-cost-in-china/" target="_blank" rel="noopener">medonchina.com/dental-cost-in-china</a></li>
+              <li>China Medical Services — dental guides: <a href="https://chinamedservices.com/dentist-speak-english-dental-care-access-china/" target="_blank" rel="noopener">English-speaking dental care</a> · <a href="https://chinamedservices.com/dental-filling-cost-china-2026-guide/" target="_blank" rel="noopener">fillings</a> · <a href="https://chinamedservices.com/root-canal-cost-china-2026/" target="_blank" rel="noopener">root canal</a> · <a href="https://chinamedservices.com/dental-implant-cost-china-2026/" target="_blank" rel="noopener">implants</a> · <a href="https://chinamedservices.com/teeth-whitening-cost-china-foreigners-pay-2026/" target="_blank" rel="noopener">whitening</a></li>
+              <li>China Medical Services — Full Body Checkup in China (updated 25 Oct 2026): <a href="https://chinamedservices.com/tests-full-body-checkup-china-costs-hospitals/" target="_blank" rel="noopener">chinamedservices.com/tests-full-body-checkup-china-costs-hospitals</a></li>
+              <li>China Medical Services — Plastic Surgery Cost in China (17 Sep 2026): <a href="https://chinamedservices.com/plastic-surgery-cost-china-prices/" target="_blank" rel="noopener">chinamedservices.com/plastic-surgery-cost-china-prices</a></li>
+              <li>China Checkup — Full Body Checkup Cost in China: 2026 Package Prices (14 Nov 2026, prices checked 24 Nov 2026): <a href="https://www.china-checkup.com/guides/full-body-checkup-cost" target="_blank" rel="noopener">china-checkup.com/guides/full-body-checkup-cost</a></li>
+              <li>HaiyingMed / TopHealChina — Executive Health Checkup (prices verified Mar 2026) &amp; Non-Surgical Aesthetics (prices Aug 2026): <a href="https://www.tophealchina.com/treatments/executive-health-checkup/" target="_blank" rel="noopener">tophealchina.com/treatments/executive-health-checkup</a> · <a href="https://www.tophealchina.com/resources/wiki-non-surgical-aesthetics/" target="_blank" rel="noopener">tophealchina.com/resources/wiki-non-surgical-aesthetics</a></li>
+              <li>MedCareInChina — Cosmetic &amp; Reconstructive Surgery in China (22 May 2026): <a href="https://medcareinchina.com/cosmetic-and-reconstructive-surgery-in-china-common-procedures-hospitals-real-costs-and-risks/" target="_blank" rel="noopener">medcareinchina.com/cosmetic-and-reconstructive-surgery-in-china</a></li>
+              <li>Seoul Cosmetic Surgery — Plastic Surgery Cost in Korea 2026: <a href="https://seoulcosmeticsurgery.com/plastic-surgery-cost-in-korea/" target="_blank" rel="noopener">seoulcosmeticsurgery.com/plastic-surgery-cost-in-korea</a></li>
+              <li>Gangnam Beauty Guide — What cosmetic surgery costs in Gangnam (early 2026): <a href="https://gangnambeauty.guide/en/pricing-in-gangnam/" target="_blank" rel="noopener">gangnambeauty.guide/en/pricing-in-gangnam</a></li>
+              <li>Myeongdong Health — Korea vs US, UK, Australia Aesthetic Prices 2026 (15 Nov 2026, ≈ ₩1,330/$1): <a href="https://www.myeongdong.health/korea-vs-us-uk-australia-aesthetic-prices-2026" target="_blank" rel="noopener">myeongdong.health/korea-vs-us-uk-australia-aesthetic-prices-2026</a></li>
+              <li>Also cited: <a href="https://chinamedicaljourney.com/health-checkup" target="_blank" rel="noopener">China Medical Journey</a> · <a href="https://chinacaretravel.com/en/health" target="_blank" rel="noopener">ChinaCareTravel</a> · <a href="https://www.chinamedicaltrips.com/blog/dental-tourism-china-guide" target="_blank" rel="noopener">ChinaMedicalTrips</a> · <a href="https://us-uk.bookimed.com/article/plastic-surgery-in-korea/" target="_blank" rel="noopener">Bookimed</a> · <a href="https://sinocarelink.org/blogs/blog/teeth-whitening-china-kits-office-2026" target="_blank" rel="noopener">SinoCareLink</a> · <a href="https://www.mediccn.com/en/procedures/dental-implants" target="_blank" rel="noopener">MedicCN</a></li>
+              <li>US self-pay — dental: <a href="https://www.taskloco.com/articles/how-much-does-a-tooth-filling-cost-without-insurance.html" target="_blank" rel="noopener">TaskLoco (ADA / FAIR Health)</a> · <a href="https://www.thepricer.org/cavity-filling-cost/" target="_blank" rel="noopener">ThePricer — fillings</a> · <a href="https://www.thepricer.org/root-canal-cost/" target="_blank" rel="noopener">root canals</a> · <a href="https://www.thepricer.org/how-much-does-a-dental-crown-cost/" target="_blank" rel="noopener">crowns</a> · <a href="https://www.thepricer.org/teeth-whitening-cost/" target="_blank" rel="noopener">whitening</a> · <a href="https://thetoothbill.com/root-canal-cost/" target="_blank" rel="noopener">The Tooth Bill (Delta Dental / CareCredit)</a> · <a href="https://www.carecredit.com/well-u/health-wellness/single-tooth-implant/" target="_blank" rel="noopener">CareCredit — implants</a> · <a href="https://www.carecredit.com/well-u/health-wellness/dental-veneers-cost-dental-veneers-financing/&/" target="_blank" rel="noopener">veneers (2026 study)</a></li>
+              <li>US self-pay — checkups: <a href="https://www.thepricer.org/annual-physical-exam-cost/" target="_blank" rel="noopener">ThePricer — annual physical</a> · <a href="https://dev.emoryhealthcare.org/centers-programs/executive-health-center/faq" target="_blank" rel="noopener">Emory Executive Health</a> · <a href="https://www.mdsave.com/procedures/low-dose-ct-lung-screening/d785f5cf/california/oxnard-ca/93099" target="_blank" rel="noopener">MDsave — low-dose CT</a> · <a href="https://hauteliving.com/hautemd/treatments/executive-health-physical" target="_blank" rel="noopener">Haute MD — executive physicals</a> · <a href="https://store.directlabs.com/testdetails/tumor-marker-blood-panel-women/5641" target="_blank" rel="noopener">DirectLabs — tumour-marker panel</a></li>
+              <li>US self-pay — cosmetic: <a href="https://www.adonis.surgery/double-eyelid-surgery-asian-blepharoplasty-torrance" target="_blank" rel="noopener">Adonis Plastic Surgery</a> · <a href="https://drjohnburns.com/blogs/news/rhinoplasty-cost-dallas" target="_blank" rel="noopener">ASPS 2024 rhinoplasty fees</a> · <a href="https://www.plasticsurgery.org/cosmetic-procedures/rhinoplasty/cost" target="_blank" rel="noopener">ASPS — rhinoplasty cost</a> · <a href="https://hazletmedicalservices.com/how-much-does-botox-cost/" target="_blank" rel="noopener">RealSelf Botox figures</a> · <a href="https://skinworksmed.com/blog/how-much-are-dermal-fillers/" target="_blank" rel="noopener">Skin Works (ASPS filler averages)</a> · <a href="https://www.cosmeticcostguide.com/cost/facelift/" target="_blank" rel="noopener">Cosmetic Cost Guide — facelift</a> · <a href="https://bodysculptingmasters.com/liposuction-cost/" target="_blank" rel="noopener">Body Sculpting Masters — liposuction</a></li>
+            </ul>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p><strong>China Procedure Price List</strong> — example ranges for planning a health &amp; beauty trip, compiled from the published sources above on 1 Dec 2026. US figures are self-pay cash prices for uninsured patients, researched 1 Dec 2026 from the US sources listed above. Prices change with clinic, materials, case complexity and exchange rates; always confirm with a written, itemised quote from the facility itself.</p>
+        <p>This page gives price information only and is not medical advice.</p>
+      </div>
+    </footer>
+
+    <script>
+      (function(){
+        var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+        var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+        var sections = Array.prototype.slice.call(document.querySelectorAll('[data-section]'));
+        var input = document.getElementById('q');
+        var count = document.getElementById('count');
+        var noresults = document.getElementById('noresults');
+        var active = 'all';
+        function apply(){
+          var q = (input.value || '').trim().toLowerCase();
+          var shown = 0;
+          cards.forEach(function(c){
+            var okCat = active === 'all' || c.getAttribute('data-cat') === active;
+            var okQ = !q || (c.getAttribute('data-name') + ' ' + c.textContent).toLowerCase().indexOf(q) !== -1;
+            var vis = okCat && okQ;
+            c.classList.toggle('hidden', !vis);
+            if (vis) shown++;
+          });
+          sections.forEach(function(s){
+            var any = s.querySelectorAll('.card:not(.hidden)').length > 0;
+            s.classList.toggle('hidden', !any);
+          });
+          var zh = document.documentElement.lang.indexOf('zh') === 0;
+          count.textContent = zh ? (shown === cards.length ? '共 ' + cards.length + ' 个项目' : '显示 ' + shown + ' / 共 ' + cards.length + ' 个项目') : (shown === cards.length ? cards.length + ' procedures listed' : shown + ' of ' + cards.length + ' procedures shown');
+          noresults.classList.toggle('hidden', shown !== 0);
+          if (shown === 0) { var cs = document.querySelector('[data-section="cosmetic"]'); if (cs) cs.classList.remove('hidden'); }
+        }
+        chips.forEach(function(ch){
+          ch.addEventListener('click', function(){
+            active = ch.getAttribute('data-filter');
+            chips.forEach(function(c){ c.setAttribute('aria-pressed', c === ch ? 'true' : 'false'); });
+            apply();
+          });
+        });
+        input.addEventListener('input', apply);
+        apply();
+        var dl = document.getElementById('dlExcel');
+        if (dl) {
+          dl.addEventListener('click', function(){
+            var rows = [document.documentElement.lang.indexOf('zh') === 0 ? ['类别','项目','单位','中国 (USD)','韩国 (USD)','美国自费 (USD)'] : ['Category','Procedure','Unit','China (USD)','S. Korea (USD)','US self-pay (USD)']];
+            var cat = '';
+            Array.prototype.forEach.call(document.querySelectorAll('#excelTable tbody tr'), function(tr){
+              if (tr.classList.contains('group')) { cat = tr.textContent.trim(); return; }
+              var tds = tr.querySelectorAll('td');
+              var procCell = tds[0].cloneNode(true);
+              var small = procCell.querySelector('small');
+              var unit = small ? small.textContent.trim() : '';
+              if (small) small.remove();
+              rows.push([cat, procCell.textContent.trim(), unit, tds[1].textContent.trim(), tds[2].textContent.trim(), tds[3].textContent.trim()]);
+            });
+            var csv = rows.map(function(r){ return r.map(function(v){ return '"' + String(v).replace(/"/g,'""') + '"'; }).join(','); }).join('\r\n');
+            var blob = new Blob(['\ufeff' + csv], {type:'text/csv;charset=utf-8'});
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'china-procedure-price-list.csv';
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+          });
+        }
+      })();
+    </script>
+    <script>
+      (function(){
+        var EN_TITLE = document.title;
+        var ZH_TITLE = '中国医疗项目价目表 — 北京与上海参考价格，附美国自费价格';
+        function q(s, r){ return (r || document).querySelector(s); }
+        function qa(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+
+        var CARD_ZH = [
+          { unit:'每颗', title:'补牙（复合树脂）',
+            usSub:'私立诊所单面补牙；3 个面以上 $200–$450。各美国来源完整区间 $90–$450，平均约 $226。检查和拍片通常另收费。',
+            incl:['<b>通常包含：</b>复合树脂补牙，1 次完成。一线双语诊所典型价 $50–$130；国际私立诊所 $80–$200。材料品牌（如 3M Filtek）会影响价格。'],
+            full:'<b>各来源完整区间：</b>$30–$200 — 公立医院 $30–$80；复杂的 3 面以上补牙 $80–$150。' },
+          { unit:'每颗 · 牙冠另计', title:'根管治疗',
+            usSub:'按牙齿分：前牙 $900–$1,200 · 前磨牙 $1,000–$1,300 · 磨牙 $1,200–$1,500（Delta Dental 网外收费：$1,200 / $1,300 / $1,500）。美国牙冠同样另计，再加 $1,100–$2,000。各美国来源完整区间 $590–$2,171。',
+            incl:['<b>通常包含：</b>局部麻醉、根管清理与成形、临时补牙——2–4 天内 1–2 次就诊。前牙在低端，磨牙在高端。',
+                  '<b>通常另计：</b>诊断拍片 / CBCT（$40–$250）、永久桩核补牙（$50–$100），以及牙冠本身（另加 $200–$900）。'],
+            full:'<b>各来源完整区间：</b>$110–$1,200。',
+            flag:'各来源在此分歧较大：一份 China Medical Services 指南把私立磨牙根管定在 $700–$1,200（私立国际档的顶端），而 The China Door 的一线价格表是 $180–$550。拿到报价时要问清属于哪个档次。' },
+          { unit:'每颗', title:'烤瓷 / 全瓷牙冠',
+            usSub:'全瓷 / 烤瓷，每颗。CareCredit 2024 年研究平均 $1,399；各美国来源完整区间 $800–$3,254。检查、拍片和桩核（$300–$450）通常另计。',
+            incl:['<b>通常包含：</b>牙科技工制作、试戴与咬合调整——3–5 天内 2 次就诊。标题区间为全瓷 / 氧化锆；材料和品牌是主要价格因素。'],
+            full:'<b>各来源完整区间：</b>$140–$1,200 — 金属烤瓷 $140–$350；氧化锆 $210–$555（MedOnChina）；上海私立烤瓷 $500–$1,000。' },
+          { unit:'每颗 · 含牙冠', title:'单颗种植牙',
+            usSub:'全套：种植体 + 基台 + 牙冠。2025 年对 278 家诊所的调查中位数为 $4,000；各美国来源完整区间 $2,800–$7,500。警惕美国约 $2,000 的报价——通常只算种植体本身（CareCredit 平均 $2,143）。拔牙、植骨和 3D 影像另计。',
+            incl:['<b>通常报价包含：</b>种植体 + 基台 + 牙冠。韩国品牌 $800–$1,200；高端品牌（Straumann、Nobel）$1,500–$2,500。标准两段式种植需要<b>两次出行，间隔 3–6 个月</b>。',
+                  '<b>付款前核实——常另计：</b>CBCT 扫描（$50–$300）、植骨（每部位 $300–$1,500）、上颌窦提升、临时牙冠。'],
+            full:'<b>各来源完整区间：</b>$600–$3,500 — 公立医院 $600–$1,200；公立国际部 $1,200–$2,800；私立国际全套 $1,800–$3,500。' },
+          { unit:'每颗', title:'瓷贴面', priceSmall:'· 来源 The China Door，一线私立诊所',
+            usSub:'每颗，瓷贴面。CareCredit 2026 年平均 $1,455；各美国来源完整区间 $554–$2,997——低端为牙科学校和折扣价目。美国几乎全为自费，保险不保美容贴面。',
+            incl:['<b>通常包含：</b>备牙、技工制作、试戴与咬合调整——4–6 天内 2 次就诊。覆盖更广私立诊所的 MedOnChina 列 $280–$695。'],
+            full:'<b>各来源完整区间：</b>$200–$950 — $200–$500 的指南似乎反映的是本地私立诊所，而非国际诊所。' },
+          { unit:'每次诊所内治疗', title:'牙齿美白（专业冷光美白）',
+            usSub:'每次诊所内治疗。Philips Zoom 平均 $583；激光美白 $611–$1,368；各美国来源完整区间 $300–$1,000+。有些美国牙医按牙弓收费——问清报价是否含上下两弓。',
+            incl:['<b>通常包含：</b>治疗前检查与色度评估、过氧化物凝胶加 LED / 激光照射、一次 60–90 分钟治疗。效果约维持 6–24 个月，视方法而定。激光美白 $250–$600；上海高端 Zoom $350–$600。'],
+            full:'<b>各来源完整区间：</b>$80–$600 — 公立医院 $80–$200；家用定制牙托 $100–$400。' },
+          { unit:'一个上午', title:'基础体检',
+            usSub:'单项购买——美国没有标准体检套餐，因此这是把相同项目（门诊、化验、心电图、胸片、腹部超声）按现金 / 直付价分别计价。各美国来源完整区间 $600–$2,200；就诊地点决定价格——医院影像远贵于独立中心。',
+            incl:['<b>通常包含：</b>全身体格检查、血常规、血糖、血脂、肝肾功能、尿常规、心电图、胸片和腹部超声。北京 / 上海的命名快捷套餐为 $259（男）/ $299（女），含 16–17 项。',
+                  '<b>此档不含：</b>肿瘤标志物、CT 或 MRI。'],
+            full:'<b>各来源完整区间：</b>$140–$850 — 嘉会基础套餐约 ¥4,000–6,000（约 $550–$850），据二手汇总。' },
+          { unit:'1–2 个上午 · 报告 3–14 天出', title:'全面体检 — 含 CT、化验与超声',
+            usSub:'按美国打包高管体检计价——Emory Executive Health（自费、不走保险）基础价 $2,710，按年龄和性别 $3,336–$5,046。相同检查单项购买约 $1,500–$3,000；各美国来源完整区间 $1,500–$10,000+（顶级学术机构项目）。肿瘤标志物在美国筛查中非常规项目——此处按加选套餐计价（直付 $199–$300）。',
+            incl:['<b>通常包含：</b>全套血液检查（肝肾功能、血糖、血脂）、尿检与粪便检查、心电图、超声心动图、颈动脉与甲状腺超声、腹部超声、低剂量胸部 CT、肿瘤标志物（AFP、CEA、CA19-9、PSA 等）、医生咨询和英文报告。',
+                  '<b>高端档（$1,200–$3,000）：</b>增加头部 MRI、内镜等选项。一份含头部 MRI + 低剂量胸部 CT + 全面超声 + 肿瘤标志物套餐的价格为 $1,499（男）/ $1,899（女）。头部 MRI、冠脉 CT 和胃肠镜<b>并非每个“全面”套餐都包含</b>——请核对项目清单。'],
+            full:'<b>各来源完整区间：</b>$189–$5,000 — 中介档 $189–$699（仅胸部 CT）；标准高管档 $500–$1,200；私立国际档 $1,500–$5,000；VIP / PET-CT 高达约 $5,600。' },
+          { unit:'在当地停留 5–10 天', title:'双眼皮手术',
+            sides:['缝线 / 埋线 $600–$1,500；切开法 $1,200–$3,000',
+                   '埋线 $900–$2,400；全切 $1,800–$4,200（江南区）',
+                   '全包，双眼。埋线 $3,500–$5,500；切开 $5,000–$8,000；纽约 / 旧金山专科 $8,500–$10,000+。ASPS 没有单独的亚洲双眼皮价格——其上睑成形术仅医生费平均即为 $3,359'],
+            incl:['<b>通常包含：</b>手术、麻醉和设施费。术式（埋线或切开）、上睑下垂矫正和开眼角附加项（韩国 +$300–$1,000）都会影响价格。'] },
+          { unit:'初次手术 · 在当地停留 10–14 天', title:'隆鼻',
+            sides:['假体 $2,000–$4,500；肋软骨 $4,500–$9,000',
+                   '闭合式硅胶隆鼻在江南区通常 $5,200–$7,500；修复手术 $8,000–$14,500+',
+                   '全包总价。ASPS 2024 年仅医生费即 $7,500–$12,500——麻醉和设施另计。RealSelf 患者报告的全包平均 $12,239；完整区间 $5,000–$25,000'],
+            incl:['<b>主要价格因素：</b>初次还是修复手术，以及移植材料——硅胶、耳软骨或肋软骨。'] },
+          { unit:'每个治疗部位 · 效果维持 3–6 个月', title:'肉毒素（Botox）',
+            sides:['在有资质的机构',
+                   'Allergan / Xeomin。韩国产肉毒素 $8–$90，低端为促销价',
+                   '每个治疗部位——每单位 $10–$15，标准部位 20–24 单位。完整区间按剂量和市场 $60–$600；全面部上半脸（3 个部位）约 $640–$960'],
+            incl:['<b>同类比较：</b>价格取决于产品品牌和单位数，按部位计（额头、眉间纹、鱼尾纹）。'] },
+          { unit:'每支 / 1 毫升 · 效果维持 6–18 个月', title:'皮肤填充剂',
+            sides:['高端玻尿酸品牌；一份中国指南列 $300–$500',
+                   '进口（Juvederm / Restylane）每 1 毫升。韩国产玻尿酸 $75–$225',
+                   '每支 1 毫升。ASPS 玻尿酸平均每支 $715；Juvederm / Restylane $600–$950。完整区间 $500–$1,500。脸颊和下颌线常需 2–3 支'],
+            incl:['<b>主要价格因素：</b>治疗部位（唇、脸颊、下巴、泪沟）、品牌和用量。'] },
+          { unit:'在当地停留 14–21 天', title:'拉皮手术',
+            sides:['全脸 / SMAS。较低的指南为 $4,000–$9,000；公立 / 大型机构全脸拉皮 $8,000–$18,000',
+                   '全脸。SMAS $4,500–$7,500；小拉皮 $3,000–$5,000；深层拉皮 $12,000–$20,000',
+                   '全包，标准 SMAS 面颈部拉皮。ASPS 2024 年仅医生费 $12,000–$19,000；RealSelf 全包平均约 $20,100。小拉皮 $7,500–$12,000；深层拉皮 $20,000–$50,000+'],
+            incl:['<b>通常包含：</b>医生费、麻醉、设施、1–5 晚住院和复诊。只写“拉皮”、不注明小拉皮 / SMAS / 全脸 / 深层平面的报价，彼此不可比。'] },
+          { unit:'每个部位 · 在当地停留 10–14 天', title:'抽脂',
+            sides:['单部位典型 $2,000–$4,500；在口碑好的公立 / 私立国际医院 $2,500–$7,000',
+                   '单部位；江南区典型 $2,000–$2,800。VASER / 多部位套餐 $4,500–$8,800',
+                   '全包，每部位。ASPS 2024 年仅医生费 $4,300–$7,500；RealSelf 全包平均 $9,250（含多部位案例）。完整区间 $2,500–$22,000。“每部位”没有统一标准——请确认部位数量'],
+            incl:['<b>主要价格因素：</b>部位数量（腹部、大腿、手臂）、脂肪量、技术（VASER / 肿胀麻醉），以及是否含塑身衣。'] }
+        ];
+
+        var PROC_ZH = [
+          '补牙（复合树脂）<small>每颗</small>',
+          '根管治疗<small>每颗 · 牙冠另计</small>',
+          '烤瓷 / 全瓷牙冠<small>每颗</small>',
+          '单颗种植牙<small>每颗 · 含牙冠</small>',
+          '瓷贴面<small>每颗</small>',
+          '牙齿美白（专业冷光美白）<small>每次诊所内治疗</small>',
+          '基础体检<small>一个上午</small>',
+          '全面体检<small>含 CT、化验与超声 · 1–2 个上午</small>',
+          '双眼皮手术<small>双眼</small>',
+          '隆鼻<small>初次手术</small>',
+          '肉毒素（Botox）<small>每个治疗部位</small>',
+          '皮肤填充剂<small>每支 / 1 毫升</small>',
+          '拉皮手术<small>全脸 / SMAS</small>',
+          '抽脂<small>每个部位</small>'
+        ];
+
+        function buildPairs(){
+          var pairs = [];
+          function one(sel, zh){ var el = q(sel); if (el && zh != null) pairs.push([el, zh]); }
+          function many(sel, arr){ qa(sel).forEach(function(el, i){ if (arr && arr[i] != null) pairs.push([el, arr[i]]); }); }
+
+          one('#homeLink', '← 返回 TrustBridge Consulting');
+          one('.band .kicker', '健康与医美之旅 · 03');
+          one('.band h1', '中国医疗项目价目表');
+          one('.band .lede', '北京和上海私立双语诊所（服务国际患者的那类机构）常见牙科、体检和医美项目的参考价格。韩国的医美价格也一并列出，因为很多人在两者之间比较。每张卡片还标出美国同类项目的典型自费（现金）价格，省多少一眼可见。');
+          many('.band .meta span', ['全部价格以美元计','北京与上海私立档','每张卡片都有美国自费价','调研于 2026 年 12 月 1 日','来源使用的汇率：约 ¥7.2 = $1 · 约 ₩1,330–1,400 = $1']);
+
+          one('#h-excel', '价目表 — Excel 格式');
+          one('.excel-section .sub', '全部 14 个项目汇总在一张电子表格样式的总表里。中国价格为北京、上海私立双语诊所的典型区间；美国价格为自费（现金）价；韩国价格仅列医美项目。详细信息、包含项目和来源见下方卡片。');
+          one('#dlExcel', '下载此表（.csv — 可用 Excel 打开）');
+          one('.excel-toolbar span', '全部价格以美元计 · 调研于 2026 年 12 月 1 日');
+          many('#excelTable thead th', ['项目','中国','韩国','美国自费']);
+          many('#excelTable tr.group td', ['牙科 — 北京与上海','体检 — 北京与上海','整形与医美 — 中国 vs 韩国 vs 美国']);
+          many('#excelTable td.proc', PROC_ZH);
+          one('.excel-note', '“—”表示该国在本价目表中未列此项。以上为参考区间，不是报价——包含项目、各来源的完整区间和来源见下方说明与详细卡片。');
+
+          one('.notice', '<strong>以上均为参考区间，不是报价。</strong>数据汇编自已出版的医疗旅游指南和诊所汇总——北京、上海的大型医院（和睦家、嘉会、协和、上海九院等）都没有公开发布英文分项价目表，因此以下每个数字出行前都应向医院索取书面分项报价确认。各来源之间有出入，有时差别很大，因为混杂了不同档次的诊所；遇到这种情况，卡片会同时给出私立典型区间和各来源的完整区间。<br /><br /><strong>关于美国价格：</strong>美国价格为无保险患者的自费 / 现金价，不是保险协商价。整形手术为全包总价（医生 + 麻醉 + 设施费）；若来源（如 ASPS）只公布医生费，卡片会注明。美国没有标准的打包体检产品，因此体检数字是按单项现金价拼算，或按美国高管体检项目定价。沿海大城市（纽约、洛杉矶、旧金山）通常比全国区间高 20–50%。');
+
+          many('.glance span', ['在中国做牙齿美白（冷光）— 美国自费 $400–$850','在中国做全面体检 — 美国高管体检 $2,500–$5,000','在中国做单颗种植牙（含牙冠）— 美国自费 $3,000–$6,000']);
+          many('.chip', ['全部','牙科','体检','医美 · 中国、韩国与美国']);
+          one('#noresults', '没有项目符合该搜索。试试“种植”、“体检”、“肉毒”或“拉皮”。');
+
+          one('#h-dental', '牙科 — 北京与上海');
+          one('[data-section="dental"] .sec-head p', '标题价格为私立 / 双语诊所的典型价。公立医院更便宜，但通常英文服务有限、需现场挂号并先付款。每张卡片同时列出美国同类项目的自费价。');
+          one('#h-checkup', '体检 — 北京与上海');
+          one('[data-section="checkup"] .sec-head p', '“全面体检”没有标准定义——189 美元的中介套餐和 5,000 美元的私立国际套餐可能叫同一个名字，影像检查却完全不同。要比项目清单，不要比名称。美国根本不卖同类打包产品，因此每张卡片上的美国数字是按单项现金价拼算，或按高管体检项目定价。');
+          one('#h-cosmetic', '整形手术与医美 — 中国 vs 韩国 vs 美国');
+          one('[data-section="cosmetic"] .sec-head p', '就手术而言，2026 年各来源中中国与韩国的价格区间高度重叠——韩国并不自动更便宜。韩国明显便宜的是使用韩国产品的注射类项目。所有医美数字均为来自指南和中介的城市 / 市场区间，未能从任何一家具体医院的自有价目表核实。美国数字为自费全包总价（医生 + 麻醉 + 设施），卡片注明为仅医生费的除外。');
+
+          qa('.card').forEach(function(card, i){
+            var z = CARD_ZH[i]; if (!z) return;
+            var unit = q('.unit', card); if (unit) pairs.push([unit, z.unit]);
+            var h3 = q('h3', card); if (h3) pairs.push([h3, z.title]);
+            var small = q('.price small', card); if (small && z.priceSmall) pairs.push([small, z.priceSmall]);
+            var usSub = q('.usline .sub', card); if (usSub && z.usSub) pairs.push([usSub, z.usSub]);
+            if (z.sides) qa('.dual .side .sub', card).forEach(function(el, j){ if (z.sides[j]) pairs.push([el, z.sides[j]]); });
+            if (z.incl) qa('.incl', card).forEach(function(el, j){ if (z.incl[j]) pairs.push([el, z.incl[j]]); });
+            var full = q('.fullrange', card); if (full && z.full) pairs.push([full, z.full]);
+            var flag = q('.flag', card); if (flag && z.flag) pairs.push([flag, z.flag]);
+          });
+          qa('.lab').forEach(function(el){
+            var p = el.parentElement;
+            if (p.classList.contains('kr')) pairs.push([el, '韩国']);
+            else if (p.classList.contains('cn')) pairs.push([el, '中国']);
+            else pairs.push([el, '美国 · 自费']);
+          });
+
+          one('#h-vary', '为什么同一个项目有三种价格');
+          one('section[aria-labelledby="h-vary"] > p', '机构档次是中国价格的最大决定因素——比城市的影响还大。上海通常最贵，北京紧随其后；二线城市约低 15–30%。');
+          var infos = qa('section[aria-labelledby="h-vary"] .info');
+          var INFO_ZH = [
+            { h:'公立医院 — 普通部', items:['价格最低：补牙 $30–$80、前牙根管 $60–$150、美白 $80–$200、体检标准价 $150–$400。','代价是：英文服务有限或没有、当天排队、现场挂号、先付款后凭票据向保险报销。'] },
+            { h:'公立医院 — 国际部 / VIP 部', items:['约为普通部的 1.5–2 倍，有英文服务和预约：根管 $200–$450（前牙）、种植牙 $1,200–$2,800、体检 $500–$1,200+。'] },
+            { h:'私立国际诊所 / 医院', items:['中国最高档——和睦家、嘉会、百汇、莱佛士等 JCI 认证机构——仍远低于美国价格，手术和体检约为公立的 2–4 倍：补牙 $80–$200、种植全套 $1,800–$3,500、同类体检 $800–$1,500（高端档 $1,500–$5,000）。','本地私立连锁介于公立和国际私立之间。'] },
+            { h:'项目之外的预算', items:['机票和四星级及以上酒店（按每张卡片列的停留天数）——种植牙需在 3–6 个月后再去一次。','在韩国，报价通常只是手术费：另加麻醉、设施费、术前检查（$100–$300）、10–14 晚酒店和术后护理。一份已公布的首尔全包行程示例总计 $6,230–$14,050。江南区刷外国银行卡可能有 3–4% 附加费。','韩国外国患者医美 10% 增值税退税已于 2025 年 12 月 31 日结束，因此 2026 年韩国报价包含 10% 增值税。'] },
+            { h:'预订前确认', items:['索取书面分项报价：医生、麻醉、设施、种植体 / 材料、住院晚数、复诊——以及<em>不</em>包含什么。','没有正规医院会在面诊前确认手术日期。','根管和牙冠要确认报价属于哪个档次——已出版指南常把公立国际部和私立国际的价格混在同一个项目名下。','体检要比实际项目清单（哪些扫描、哪些肿瘤标志物、是否含 MRI 或内镜），而不是套餐名称。'] }
+          ];
+          infos.forEach(function(info, i){
+            var z = INFO_ZH[i]; if (!z) return;
+            var h = q('h3', info); if (h) pairs.push([h, z.h]);
+            qa('p, li', info).forEach(function(el, j){ if (z.items[j]) pairs.push([el, z.items[j]]); });
+          });
+
+          many('details summary', ['未能核实的内容 — 待确认问题','全部来源（调研于 2026 年 12 月 1 日）']);
+          var dBody = q('details .body');
+          if (dBody) pairs.push([dBody, '<ul><li><b>未找到任何官方英文医院价目表。</b>和睦家、嘉会、北京协和医院、上海第九人民医院和北京大学口腔医院似乎都不公开发布英文分项美元价格；归于它们的价格仅来自中介或二手汇总。</li><li><b>MedOnChina 的牙科价格表</b>无法直接打开（其网站在 2026 年 12 月 1 日返回防火墙页面）；其数字来自搜索结果列表。</li><li><b>根管和牙冠价格在 China Medical Services 自家指南之间互相矛盾</b>，因为档次混杂且未必标注。</li><li><b>没有任何医美价格是针对北京或上海某一家具体医院核实的</b>——所有医美数字均为来自指南和中介的城市 / 市场区间。</li><li><b>美元数字随汇率变动。</b>来源按约 ¥7.2 = $1 和约 ₩1,330–1,400 = $1 换算。</li><li>有两个离群数字被刻意排除在标题区间之外：一张对比表似乎把中国 / 韩国手术列写反了，其中国注射价格（肉毒素 $280–$700、填充剂每支 $1,400–$3,500）远高于其他所有来源。</li><li><b>美国同样没有全国统一收费表。</b>美国数字为调查、保险基准和患者报告的估算（ADA / CareCredit / ASPS / RealSelf），因此同时给出标题区间和完整区间。FAIR Health 和 Healthcare Bluebook 不发布可引用的全国表——其数字为按邮编查询，此处经指南二手引用。</li><li><b>美国体检数字是按单项现金价拼算的估算</b>，不是已出版的美国打包产品——美国不卖同类打包产品，因此中国套餐与美国单项或高管体检价格并非同一产品。</li><li><b>ASPS 在 2025 年统计中未发布收费表</b>，因此引用的美国整形医生费为 2024 年数字——且 ASPS 数字始终只是医生费，从不是总账单。</li></ul>']);
+
+          many('footer p', ['<strong>中国医疗项目价目表</strong> — 用于规划健康与医美之旅的参考区间，2026 年 12 月 1 日汇编自上述已出版来源。美国数字为无保险患者的自费现金价，2026 年 12 月 1 日调研自上述美国来源。价格随诊所、材料、病例复杂程度和汇率变化；请务必向机构本身索取书面分项报价确认。','本页仅提供价格信息，不构成医疗建议。']);
+          return pairs;
+        }
+
+        var pairs = buildPairs();
+        pairs.forEach(function(p){ p[0].setAttribute('data-orig-html', p[0].innerHTML); });
+        var input = q('#q');
+        var EN_PH = input.getAttribute('placeholder');
+        var EN_ARIA = input.getAttribute('aria-label');
+        var btnEn = q('#langEn'), btnZh = q('#langZh');
+
+        function setLang(zh){
+          document.documentElement.lang = zh ? 'zh-CN' : 'en';
+          document.title = zh ? ZH_TITLE : EN_TITLE;
+          pairs.forEach(function(p){ p[0].innerHTML = zh ? p[1] : p[0].getAttribute('data-orig-html'); });
+          input.setAttribute('placeholder', zh ? '搜索 — 试试“种植”或“肉毒”' : EN_PH);
+          input.setAttribute('aria-label', zh ? '搜索项目' : EN_ARIA);
+          btnEn.setAttribute('aria-pressed', zh ? 'false' : 'true');
+          btnZh.setAttribute('aria-pressed', zh ? 'true' : 'false');
+          var ev = document.createEvent('Event'); ev.initEvent('input', true, false);
+          input.dispatchEvent(ev);
+        }
+        btnEn.addEventListener('click', function(){ setLang(false); });
+        btnZh.addEventListener('click', function(){ setLang(true); });
+      })();
+    </script>
+  </body>
+</html>

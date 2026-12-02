@@ -188,6 +188,14 @@
   .example-fig img{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;border:1px solid var(--line);border-radius:12px;background:#fff}
   .example-fig figcaption{color:var(--muted);font-size:13px;margin-top:14px;text-align:center}
 
+  /* sample message to billing */
+  .msg-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .msg-pre{margin:0;font-family:inherit;white-space:pre-wrap;overflow-wrap:break-word;font-size:14.5px;line-height:1.7;color:var(--ink)}
+  .msg-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .msg-copy-btn{background:var(--teal);border:1.5px solid var(--teal);color:#fff;border-radius:10px;padding:10px 18px;font-weight:800}
+  @media (prefers-color-scheme: dark){ .msg-copy-btn{color:#06231f} }
+  .msg-status{font-size:13.5px;color:var(--muted);margin:12px 0 0;min-height:1.4em}
+
   .status-card{background:var(--amber-soft);border-radius:16px;padding:18px 20px;font-size:14.5px}
   .status-card b{color:var(--amber)}
   .status-card ul{margin:8px 0 0;padding-left:20px}
@@ -530,6 +538,31 @@
     </figure>
   </section>
 
+  <!-- ============ 6. SAMPLE MESSAGE TO BILLING ============ -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-no" data-i18n="msg_no">06 · 给账单部门的留言模板</div>
+      <h2 data-i18n="msg_h2">账单有争议？照着这条留言改一改就能发</h2>
+      <p data-i18n="msg_p">这是一条可以直接发给医院 billing 部门的留言模板：把方括号 [ ] 里的内容换成你自己的信息即可。留言中的金额与 CPT 代码是上面第 05 节那张 Sutter 真实账单的示例数值，用的时候换成你自己账单上的数字。</p>
+    </div>
+    <div class="msg-card">
+      <pre class="msg-pre" id="msg-pre" data-i18n="msg_body">尊敬的账单部门：
+
+我就 2026 年 10 月 27 日在[诊所名称]看[医生姓名]的就诊写信（账户尾号[后四位]；欠费 $1,051.81）。12 天前一位工作人员说会复核并重新提交编码，但至今没有进展。请帮忙确认：
+
+1. 编码：我的就诊是否符合 99204（$610）中度复杂医疗决策？是哪两项要素（问题、数据、风险）支持 99204 而不是 99202？
+2. 价格：99204（$610）和胸部 X 光 71046（$212）的 Aetna PPO 约定价是多少——是标价还是协商价？自费价是多少？有没有经济援助、一次付清折扣或酌情减免？
+3. 化验：86317、84443、36415 的 Aetna 允许金额和自费价是多少？能否与预防性化验合并计费？
+4. 分期：12 × $95 = $1,140，比我 $1,051.81 的欠费多 $88.19。我愿意接受 12 个月免息分期、无额外费用，总额不超过实际欠费。请确认复核期间账户保持暂缓、不送催收，分期不影响我争议账单的权利；请书面提供分期条款。
+
+请确认收到并提供一个参考编号。谢谢，[您的姓名]，[您的电话]</pre>
+      <div class="msg-actions">
+        <button type="button" class="msg-copy-btn" id="msg-copy" data-i18n="msg_copy">复制这条留言</button>
+      </div>
+      <p class="msg-status" id="msg-status" aria-live="polite"></p>
+    </div>
+  </section>
+
   <!-- ============ EVALUATION ============ -->
   <section id="evaluation">
     <div class="sec-head">
@@ -592,7 +625,12 @@
     ex_no: "05 - Real bill example",
     ex_h2: "Example: what the real bill looks like",
     ex_p: "This is the original screenshot of the bill broken down line by line in Section 02 - Sutter Health Santa Clara, visit on Oct 27, 2026. Office visit $610, labs $229.81, chest X-ray $212 - what you actually pay: $1,051.81.",
-    ex_cap: "Real bill - Sutter Health - Santa Clara - Visit Oct 27, 2026 - New patient + cough - Insurance: Aetna (Apple plan) - Total list price $1,518.00 - Insurance actually paid $466.19"
+    ex_cap: "Real bill - Sutter Health - Santa Clara - Visit Oct 27, 2026 - New patient + cough - Insurance: Aetna (Apple plan) - Total list price $1,518.00 - Insurance actually paid $466.19",
+    msg_no: "06 · Sample message to billing",
+    msg_h2: "Disputing a bill? Adapt this message and send it",
+    msg_p: "This is a ready-to-send message template for a hospital billing department: just replace the bracketed [ ] fields with your own information. The dollar amounts and CPT codes in the message are the real example values from the Sutter bill in Section 05 above - swap in the numbers from your own bill.",
+    msg_copy: "Copy this message",
+    msg_body: "Dear Billing Team,\n\nI am writing about my Oct 27, 2026 visit with [doctor's name] at [clinic name] (account ending [last 4 digits]; balance $1,051.81). A rep said 12 days ago she would review and resubmit the coding; no update since. Could you please help:\n\n1. Coding: Does my visit support moderate-complexity MDM under 99204 ($610)? Which two elements (problems, data, risk) support 99204 over 99202?\n2. Pricing: Aetna PPO contracted rates for 99204 ($610) and X-ray 71046 ($212) — gross or allowed? Self-pay rates? Any assistance, prompt-pay discount, or courtesy adjustment?\n3. Labs: Allowed amounts and self-pay prices for 86317, 84443, 36415? Can they be bundled with the preventive labs?\n4. Plan: 12 x $95 = $1,140, $88.19 over my $1,051.81 balance. I would take a 12-month interest-free plan, no fees, totaling no more than my balance. Please confirm hold, no collections, and that a plan does not waive my dispute rights; terms in writing, please.\n\nPlease provide a reference number. Thank you, [Your Name], [Your Phone Number]"
   };
   var MAP = {
     "拆账单": "Break down the bill",
@@ -1118,6 +1156,18 @@
     mailLink.click();
     document.body.removeChild(mailLink);
     if (evalStatus) evalStatus.textContent = L("已打开你的邮件应用，确认后即可发送这份评价。","Your email app has been opened - review and send the evaluation there.");
+  });
+
+  /* ---------- Sample message: copy button ---------- */
+  var msgCopyBtn = document.getElementById("msg-copy");
+  var msgStatus = document.getElementById("msg-status");
+  if (msgCopyBtn) msgCopyBtn.addEventListener("click", function(){
+    var pre = document.getElementById("msg-pre");
+    var text = pre ? pre.textContent.trim() : "";
+    function done(){ if (msgStatus) msgStatus.textContent = L("留言已复制——粘贴到 My Health Online 或邮件里，换上方括号里的内容就能发。","Message copied - paste it into My Health Online or an email, replace the bracketed fields, and send."); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
   });
 
   /* ---------- Language toggle (English default) ---------- */

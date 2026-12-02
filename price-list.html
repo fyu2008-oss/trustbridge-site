@@ -45,6 +45,16 @@
       /* Notice */
       .notice{background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-ink);border-radius:var(--radius);padding:14px 16px;margin:22px 0 6px;font-size:14.5px}
       .notice strong{font-weight:700}
+      /* Disclaimer */
+      .disclaimer{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:22px 0 4px}
+      .disclaimer h2{font-size:19px;font-weight:600;margin-bottom:6px}
+      .disclaimer p{margin:0;font-size:14.5px;color:var(--ink-2)}
+      .disclaimer p strong{color:var(--ink)}
+      .terms{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:16px}
+      .terms p{font-size:14.5px;color:var(--ink-2);margin:0 0 8px}
+      .terms ul{margin:6px 0 0;padding-left:18px}
+      .terms li{font-size:14.5px;color:var(--ink-2);margin:6px 0}
+      .terms li b{color:var(--ink)}
       /* At a glance */
       .glance{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 4px}
       .glance div{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
@@ -166,6 +176,12 @@
     </header>
 
     <main class="wrap">
+      <!-- DISCLAIMER — AT THE TOP -->
+      <div class="disclaimer" role="note" aria-labelledby="discTitle">
+        <h2 id="discTitle">Disclaimer — please read first</h2>
+        <p id="discText"><strong>TrustBridge Consulting LLC is an introducer and planning consultant only — not a hospital, clinic or medical provider, and this page is not medical advice.</strong> The clinics and hospitals referred to are independent providers: TrustBridge does not own, operate or supervise them, and does not guarantee their qualifications, quality, safety or any treatment outcome. Prices here are example ranges for planning only, not quotes. Before booking or travelling, get an itemised quote in writing from the provider itself, verify its licence and credentials yourself, and consult a qualified medical professional about whether a procedure is right for you. The full disclaimer is at the bottom of this page.</p>
+      </div>
+
       <!-- EXCEL-STYLE PRICE LIST — AT THE TOP -->
       <section class="excel-section" aria-labelledby="h-excel">
         <h2 id="h-excel">Price list — Excel format</h2>
@@ -485,6 +501,24 @@
           </div>
         </details>
       </section>
+
+      <!-- DISCLAIMER & TERMS — FULL TEXT -->
+      <section aria-labelledby="h-terms">
+        <div class="sec-head"><h2 id="h-terms">Disclaimer &amp; terms of use</h2></div>
+        <div class="terms">
+          <p id="termsIntro">Last updated 2 Dec 2026. This page is published by TrustBridge Consulting LLC (“TrustBridge”). By using this page, you accept the following:</p>
+          <ul id="termsList">
+            <li><b>Our role.</b> TrustBridge provides general price information, introductions and travel-planning support only. TrustBridge is not a hospital, clinic, dentist, doctor or other medical provider, and does not practise medicine or dentistry or hold itself out as doing so.</li>
+            <li><b>Not medical advice.</b> Everything on this page is general information for planning a possible trip. It is not medical advice, a diagnosis or a treatment recommendation, and it does not create a doctor–patient or any other professional relationship. Consult a qualified medical professional about your own situation before deciding on any procedure.</li>
+            <li><b>Independent providers.</b> Any hospital, clinic or practitioner mentioned on this page, or introduced by TrustBridge, is an independent third party. TrustBridge does not own, operate, control or supervise any provider, and is not the agent of any provider. An introduction is not an endorsement of a particular provider for your condition.</li>
+            <li><b>No guarantee of quality or outcome.</b> TrustBridge does not guarantee any provider’s qualifications, credentials, licensing, quality of care, safety or hygiene, and does not guarantee the result of any treatment. Verify the provider’s licence, accreditation and credentials yourself, and raise any concern about care directly with the provider.</li>
+            <li><b>Prices are examples, not quotes.</b> Prices on this page are example ranges compiled from published third-party sources as of 1 Dec 2026. They are not offers, quotes or price guarantees, and they may be out of date or differ from the price you are given. Your actual price is set solely by the provider in its own written, itemised quote. Travel, accommodation, aftercare and treatment of any complication are extra unless a provider’s quote states otherwise.</li>
+            <li><b>Risk and your decision.</b> All dental, medical and cosmetic procedures carry risks, including complications, infection and unsatisfactory results, and follow-up care may not be available once you return home. Whether to proceed, and with which provider, is your decision, made with your own clinician.</li>
+            <li><b>Limitation of liability.</b> To the fullest extent permitted by applicable law, TrustBridge, its members and its staff are not liable for any care, act or omission of a third-party provider, for any treatment outcome, or for any loss arising from reliance on the information or example prices on this page. Nothing in this disclaimer excludes or limits liability that cannot be excluded or limited under applicable law.</li>
+            <li><b>If you engage TrustBridge.</b> If you separately engage TrustBridge for introduction or planning services, that engagement is governed by a separate written agreement. If anything in that agreement conflicts with this page, the written agreement prevails.</li>
+          </ul>
+        </div>
+      </section>
     </main>
 
     <footer>
@@ -722,6 +756,21 @@
           if (dBody) pairs.push([dBody, '<ul><li><b>未找到任何官方英文医院价目表。</b>和睦家、嘉会、北京协和医院、上海第九人民医院和北京大学口腔医院似乎都不公开发布英文分项美元价格；归于它们的价格仅来自中介或二手汇总。</li><li><b>MedOnChina 的牙科价格表</b>无法直接打开（其网站在 2026 年 12 月 1 日返回防火墙页面）；其数字来自搜索结果列表。</li><li><b>根管和牙冠价格在 China Medical Services 自家指南之间互相矛盾</b>，因为档次混杂且未必标注。</li><li><b>没有任何医美价格是针对北京或上海某一家具体医院核实的</b>——所有医美数字均为来自指南和中介的城市 / 市场区间。</li><li><b>美元数字随汇率变动。</b>来源按约 ¥7.2 = $1 和约 ₩1,330–1,400 = $1 换算。</li><li>有两个离群数字被刻意排除在标题区间之外：一张对比表似乎把中国 / 韩国手术列写反了，其中国注射价格（肉毒素 $280–$700、填充剂每支 $1,400–$3,500）远高于其他所有来源。</li><li><b>美国同样没有全国统一收费表。</b>美国数字为调查、保险基准和患者报告的估算（ADA / CareCredit / ASPS / RealSelf），因此同时给出标题区间和完整区间。FAIR Health 和 Healthcare Bluebook 不发布可引用的全国表——其数字为按邮编查询，此处经指南二手引用。</li><li><b>美国体检数字是按单项现金价拼算的估算</b>，不是已出版的美国打包产品——美国不卖同类打包产品，因此中国套餐与美国单项或高管体检价格并非同一产品。</li><li><b>ASPS 在 2025 年统计中未发布收费表</b>，因此引用的美国整形医生费为 2024 年数字——且 ASPS 数字始终只是医生费，从不是总账单。</li></ul>']);
 
           many('footer p', ['<strong>中国医疗项目价目表</strong> — 用于规划健康与医美之旅的参考区间，2026 年 12 月 1 日汇编自上述已出版来源。美国数字为无保险患者的自费现金价，2026 年 12 月 1 日调研自上述美国来源。价格随诊所、材料、病例复杂程度和汇率变化；请务必向机构本身索取书面分项报价确认。','本页仅提供价格信息，不构成医疗建议。']);
+
+          one('#discTitle', '免责声明 — 请先阅读');
+          one('#discText', '<strong>信桥咨询（TrustBridge Consulting LLC）仅提供介绍与行程规划咨询——不是医院、诊所或医疗服务提供者，本页也不构成医疗建议。</strong>本页提及的诊所与医院均为独立的医疗服务提供者：信桥不拥有、不运营、不监管这些机构，也不保证其资质、质量、安全或任何治疗结果。本页价格仅为规划用的参考区间，不是报价。预订或出行前，请自行向医疗机构索取书面分项报价、核实其执业许可与资质，并咨询有资质的医疗专业人士，确认某项治疗是否适合您。完整免责声明见本页底部。');
+          one('#h-terms', '免责声明与使用条款');
+          one('#termsIntro', '最后更新：2026 年 12 月 2 日。本页由信桥咨询（TrustBridge Consulting LLC，下称“信桥”）发布。使用本页即表示您接受以下条款：');
+          many('#termsList li', [
+            '<b>我们的角色。</b>信桥仅提供一般价格信息、介绍与行程规划支持。信桥不是医院、诊所、牙医、医生或其他医疗服务提供者，不从事医疗或牙科执业，也不作此表示。',
+            '<b>不构成医疗建议。</b>本页全部内容均为用于规划可能行程的一般信息，不是医疗建议、诊断或治疗推荐，也不构成医患关系或任何其他专业关系。决定任何治疗前，请就您自身的情况咨询有资质的医疗专业人士。',
+            '<b>独立的医疗服务提供者。</b>本页提及的、或经信桥介绍的任何医院、诊所或执业者，均为独立的第三方。信桥不拥有、不运营、不控制、不监管任何医疗服务提供者，也不是任何提供者的代理人。介绍不等于为您的具体病情背书某一家提供者。',
+            '<b>不保证质量或结果。</b>信桥不保证任何提供者的资质、执业资格、许可、诊疗质量、安全或卫生条件，也不保证任何治疗的结果。请自行核实提供者的执业许可、认证与资质；对诊疗的任何疑问请直接向提供者提出。',
+            '<b>价格为参考，不是报价。</b>本页价格为截至 2026 年 12 月 1 日汇编自已出版第三方来源的参考区间，不是邀约、报价或价格保证，可能已经过时，也可能与您实际拿到的价格不同。您的实际价格完全由提供者在其自身的书面分项报价中确定。交通、住宿、术后护理及任何并发症的治疗均另行收费，除非提供者的报价另有说明。',
+            '<b>风险与您的决定。</b>所有牙科、医疗与医美项目都有风险，包括并发症、感染和效果不理想；回到居住地后也可能无法获得后续护理。是否进行治疗、选择哪家提供者，由您与您自己的临床医生共同决定。',
+            '<b>责任限制。</b>在适用法律允许的最大范围内，信桥、其成员及员工不对任何第三方提供者的诊疗、行为或疏漏，不对任何治疗结果，也不对因依赖本页信息或参考价格而产生的任何损失承担责任。本声明不排除或限制适用法律下不可排除或限制的责任。',
+            '<b>如您委托信桥服务。</b>如您另行委托信桥提供介绍或规划服务，该委托以单独的书面协议为准。如该协议与本页有任何冲突，以书面协议为准。'
+          ]);
           return pairs;
         }
 

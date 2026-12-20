@@ -771,8 +771,13 @@
           <a href="#contact" data-en="Contact" data-zh="联系我们">Contact</a>
           <a href="terms.html" data-en="Terms &amp; Disclaimer" data-zh="条款与免责声明">Terms &amp; Disclaimer</a>
         </nav>
+        <p><span data-en="Visitors" data-zh="访客数">Visitors</span>: <span id="visitor-count">…</span></p>
       </div>
     </footer>
+    <script>
+    (function(){try{var hit=sessionStorage.getItem('tb-visited')?'0':'1';sessionStorage.setItem('tb-visited','1');
+    fetch('https://beimei-matchmaking.onrender.com/api/visitors/trustbridge?hit='+hit).then(function(r){return r.json()}).then(function(d){document.getElementById('visitor-count').textContent=d.count.toLocaleString()}).catch(function(){document.getElementById('visitor-count').textContent='—'});}catch(e){}})();
+    </script>
 
     <script>
       (function () {

@@ -87,15 +87,15 @@
       .bar { display: flex; align-items: center; gap: 18px; padding: 12px 0; }
       .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: inherit; margin-right: auto; }
       .brand-mark {
-        width: 38px; height: 38px; flex: none;
+        width: 46px; height: 46px; flex: none;
         border: 1.5px solid var(--brass);
         border-radius: 9px;
         display: grid; place-items: center;
         color: var(--brass);
       }
-      .brand-name { font-family: "Fraunces", "Noto Serif SC", serif; font-weight: 700; font-size: 19px; letter-spacing: 0.01em; color: var(--green-ink); line-height: 1.1; }
+      .brand-name { font-family: "Fraunces", "Noto Serif SC", serif; font-weight: 700; font-size: 22px; letter-spacing: 0.01em; color: var(--green-ink); line-height: 1.1; }
       @media (prefers-color-scheme: dark) { .brand-name { color: var(--ink); } }
-      .brand-sub { font-size: 11.5px; letter-spacing: 0.14em; color: var(--muted); text-transform: uppercase; }
+      .brand-sub { font-size: 13px; letter-spacing: 0.14em; color: var(--muted); text-transform: uppercase; }
       nav.main { display: flex; gap: 22px; }
       nav.main a { text-decoration: none; color: var(--ink); font-size: 14.5px; font-weight: 500; }
       nav.main a:hover { color: var(--brass); }
@@ -251,7 +251,7 @@
       .mail-card { background: var(--green); color: var(--on-green); border-radius: var(--radius); padding: 28px; }
       .mail-card h3 { color: #f6efdb; font-size: 22px; margin-bottom: 8px; }
       .mail-card p { color: var(--on-green-dim); font-size: 15px; }
-      .mail-addr { display: block; margin: 18px 0 6px; font-size: 19px; font-weight: 700; color: #fff6df; word-break: break-all; text-decoration: none; }
+      .mail-addr { display: block; margin: 10px 0 10px; font-size: 16px; font-weight: 600; color: #fff6df; word-break: break-all; text-decoration: none; }
       .mail-addr:hover { text-decoration: underline; }
       .copy-btn { appearance: none; border: 1px solid rgba(246, 239, 219, 0.5); background: transparent; color: #f6efdb; font: inherit; font-size: 13.5px; font-weight: 600; border-radius: 999px; padding: 7px 15px; cursor: pointer; }
       .copy-btn:hover { border-color: #f6efdb; }
@@ -284,7 +284,7 @@
       <div class="wrap bar">
         <a class="brand" href="#top" aria-label="TrustBridge Consulting">
           <span class="brand-mark" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 17c3-4.5 6.5-6.5 10-6.5S19 12.5 22 17"/><path d="M4 17v3M12 17v3M20 17v3M2 20h20"/></svg>
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 17c3-4.5 6.5-6.5 10-6.5S19 12.5 22 17"/><path d="M4 17v3M12 17v3M20 17v3M2 20h20"/></svg>
           </span>
           <span>
             <span class="brand-name">TrustBridge</span><br />
@@ -328,12 +328,6 @@
 <p class="lede" data-en="One bilingual team coordinates it all." data-zh="一个双语团队，全程为您统筹安排。">One bilingual team coordinates it all.</p>
             <div class="hero-actions">
               <a class="btn-gold" href="#contact" data-en="Start with a free 5 to 15 minute consult" data-zh="先约一次5至15分钟免费咨询">Start with a free 5 to 15 minute consult</a>
-            </div>
-            <div class="hero-chips">
-              <a href="#finance" data-en="Finance AI Advisory" data-zh="金融 AI 咨询">Finance AI Advisory</a>
-              <a href="#investment" data-en="Investment &amp; Fundraising" data-zh="投融资对接">Investment &amp; Fundraising</a>
-              <a href="#health" data-en="Health, Beauty &amp; Travel" data-zh="健康、医美与旅游">Health, Beauty &amp; Travel</a>
-              <a href="#study" data-en="Study, Career &amp; Dating" data-zh="留学、职业与交友">Study, Career &amp; Dating</a>
             </div>
           </div>
         </div>
@@ -750,6 +744,7 @@
             <div class="mail-card">
               <h3 data-en="Email us directly" data-zh="直接发邮件">Email us directly</h3>
               <p data-en="For consultations, partnerships, and referrals:" data-zh="咨询、合作与转介，请联系：">For consultations, partnerships, and referrals:</p>
+              <a class="mail-addr" style="font-size:20px;font-weight:700;margin-top:18px" href="https://bridgeconsultingus.com">bridgeconsultingus.com</a>
               <a class="mail-addr" href="mailto:actuarysvc@gmail.com">actuarysvc@gmail.com</a>
               <button class="copy-btn" type="button" id="copy-email" data-en="Copy email address" data-zh="复制邮箱地址">Copy email address</button>
               <p id="copy-note" style="margin-top: 10px; font-size: 13.5px; min-height: 20px;" role="status"></p>
